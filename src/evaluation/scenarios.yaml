@@ -1,0 +1,26 @@
+# Szenario-Definitionen fuer die Migrationspipeline.
+#
+# Pro Szenario:
+#   xml:                Pfad zur PowerCenter-XML (Input fuer Filter 1)
+#   source_tables:      Quelltabellen, die als Parquet unter data/source/ liegen
+#   target_table:       Name der Zieltabelle (entsprechend Ground-Truth-Parquet)
+#   business_key:       Liste fachlicher Schluesselspalten (Sortierung im Vergleich)
+#   whitelist:          fachliche Spalten, die verglichen werden
+#                       (Surrogate-Keys, Load-Timestamps etc. ausschliessen!)
+#   numeric_precision:  Rundungs-Praezision fuer numerische Spalten (Default 6)
+
+scenarios:
+  DimCustomer:
+    # TODO: konkrete Werte ausfuellen, sobald XML + Daten vorliegen.
+    xml: input/m_DimCustomer.xml
+    source_tables:
+      - Customer
+      - Person
+    target_table: DimCustomer
+    business_key:
+      - CustomerAlternateKey
+    whitelist:
+      - CustomerAlternateKey
+      - FirstName
+      - LastName
+    numeric_precision: 6

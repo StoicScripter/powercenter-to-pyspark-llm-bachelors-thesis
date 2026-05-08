@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Minimaler PowerCenter-XML-Auszug fuer Parser-Tests.
+  TODO: Durch ein realistisches PowerCenter-Mapping ersetzen, sobald verfuegbar.
+-->
+<POWERMART>
+  <REPOSITORY NAME="REP_TEST" VERSION="186.92">
+    <FOLDER NAME="DWH">
+      <SOURCE NAME="Customer" DATABASETYPE="Microsoft SQL Server">
+        <SOURCEFIELD NAME="CustomerID" DATATYPE="int" PRECISION="10" SCALE="0" NULLABLE="NOTNULL"/>
+        <SOURCEFIELD NAME="FirstName" DATATYPE="nvarchar" PRECISION="50" SCALE="0" NULLABLE="NULL"/>
+      </SOURCE>
+      <TARGET NAME="DimCustomer" DATABASETYPE="Microsoft SQL Server">
+        <TARGETFIELD NAME="CustomerAlternateKey" DATATYPE="varchar" PRECISION="15" SCALE="0" NULLABLE="NOTNULL"/>
+        <TARGETFIELD NAME="FirstName" DATATYPE="nvarchar" PRECISION="50" SCALE="0" NULLABLE="NULL"/>
+      </TARGET>
+      <MAPPING NAME="m_DimCustomer">
+        <TRANSFORMATION NAME="EXP_BuildKey" TYPE="Expression">
+          <TRANSFORMFIELD NAME="CustomerAlternateKey" DATATYPE="string" PRECISION="15"
+                          EXPRESSION="LPAD(TO_CHAR(CustomerID), 8, '0')"/>
+        </TRANSFORMATION>
+        <CONNECTOR FROMINSTANCE="Customer" FROMFIELD="CustomerID"
+                   TOINSTANCE="EXP_BuildKey" TOFIELD="CustomerID"/>
+        <CONNECTOR FROMINSTANCE="EXP_BuildKey" FROMFIELD="CustomerAlternateKey"
+                   TOINSTANCE="DimCustomer" TOFIELD="CustomerAlternateKey"/>
+        <CONNECTOR FROMINSTANCE="Customer" FROMFIELD="FirstName"
+                   TOINSTANCE="DimCustomer" TOFIELD="FirstName"/>
+      </MAPPING>
+    </FOLDER>
+  </REPOSITORY>
+</POWERMART>

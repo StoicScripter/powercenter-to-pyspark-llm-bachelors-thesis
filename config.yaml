@@ -1,0 +1,18 @@
+paths:
+  input_dir: input
+  source_data: data/source
+  ground_truth: data/ground_truth
+  output_code: output/code
+  output_results: output/results
+  output_reports: output/reports
+  scenarios: src/evaluation/scenarios.yaml
+  prompts:
+    system: src/llm/prompts/system_v1.md
+    migration: src/llm/prompts/migration_v1.md
+
+llm:
+  model: claude-sonnet-4-5
+  temperature: 0
+  max_tokens: 8192
+  max_retries: 3
+  backoff_base_seconds: 1
