@@ -7,8 +7,6 @@ typischen Elemente <SOURCE>, <TARGET>, <TRANSFORMATION>, <CONNECTOR> ab.
 Spezifische Transformations-Subtypen (Lookup, Aggregator, Joiner ...) werden
 generisch ueber <TRANSFORMFIELD> + <TABLEATTRIBUTE> erfasst.
 """
-from __future__ import annotations
-
 import json
 import logging
 import sys
@@ -29,7 +27,7 @@ logger = logging.getLogger(__name__)
 
 
 def parse(xml_path: Path) -> PowerCenterMapping:
-    """XML einlesen und in PowerCenterMapping ueberfuehren."""
+    #XML einlesen und in PowerCenterMapping überführen.
     if not xml_path.exists():
         raise FileNotFoundError(f"XML nicht gefunden: {xml_path}")
 

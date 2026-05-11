@@ -4,8 +4,6 @@ Sucht den ersten ```python ...``` Codeblock in der Antwort. Faellt auf den
 ersten generischen ```...```-Block zurueck, falls kein python-Tag vorhanden
 ist. Existiert kein Fence, wird die gesamte Antwort persistiert (mit WARN).
 """
-from __future__ import annotations
-
 import logging
 import re
 from pathlib import Path

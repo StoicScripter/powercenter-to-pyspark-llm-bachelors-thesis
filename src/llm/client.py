@@ -3,8 +3,6 @@
 Wrapper um anthropic-SDK mit Retry/Backoff. Speichert vollstaendige Request-
 und Response-Payloads als JSON fuer Reproduzierbarkeit (Kapitel 5).
 """
-from __future__ import annotations
-
 import json
 import logging
 import os
