@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Minimaler PowerCenter-XML-Auszug fuer Parser-Tests.
-  TODO: Durch ein realistisches PowerCenter-Mapping ersetzen, sobald verfuegbar.
 -->
 <POWERMART>
   <REPOSITORY NAME="REP_TEST" VERSION="186.92">
@@ -19,12 +18,24 @@
           <TRANSFORMFIELD NAME="CustomerAlternateKey" DATATYPE="string" PRECISION="15"
                           EXPRESSION="LPAD(TO_CHAR(CustomerID), 8, '0')"/>
         </TRANSFORMATION>
+        <INSTANCE NAME="Customer" TRANSFORMATION_NAME="Customer"
+                  TRANSFORMATION_TYPE="Source Definition" TYPE="SOURCE"/>
+        <INSTANCE NAME="EXP_BuildKey" TRANSFORMATION_NAME="EXP_BuildKey"
+                  TRANSFORMATION_TYPE="Expression" TYPE="TRANSFORMATION"/>
+        <INSTANCE NAME="DimCustomer" TRANSFORMATION_NAME="DimCustomer"
+                  TRANSFORMATION_TYPE="Target Definition" TYPE="TARGET"/>
         <CONNECTOR FROMINSTANCE="Customer" FROMFIELD="CustomerID"
-                   TOINSTANCE="EXP_BuildKey" TOFIELD="CustomerID"/>
+                   FROMINSTANCETYPE="Source Definition"
+                   TOINSTANCE="EXP_BuildKey" TOFIELD="CustomerID"
+                   TOINSTANCETYPE="Expression"/>
         <CONNECTOR FROMINSTANCE="EXP_BuildKey" FROMFIELD="CustomerAlternateKey"
-                   TOINSTANCE="DimCustomer" TOFIELD="CustomerAlternateKey"/>
+                   FROMINSTANCETYPE="Expression"
+                   TOINSTANCE="DimCustomer" TOFIELD="CustomerAlternateKey"
+                   TOINSTANCETYPE="Target Definition"/>
         <CONNECTOR FROMINSTANCE="Customer" FROMFIELD="FirstName"
-                   TOINSTANCE="DimCustomer" TOFIELD="FirstName"/>
+                   FROMINSTANCETYPE="Source Definition"
+                   TOINSTANCE="DimCustomer" TOFIELD="FirstName"
+                   TOINSTANCETYPE="Target Definition"/>
       </MAPPING>
     </FOLDER>
   </REPOSITORY>

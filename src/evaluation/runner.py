@@ -1,12 +1,4 @@
-"""Filter 4a: Generiertes Skript ausfuehren.
-
-Subprocess-Aufruf des LLM-generierten .py-Skripts. Das Skript muss die
-Konvention einhalten:
-  - Liest Quelldaten aus $SOURCE_DIR (Parquet pro Tabelle)
-  - Schreibt Zieldaten nach $OUTPUT_DIR (Parquet)
-"""
-from __future__ import annotations
-
+"""Filter 4a: Generiertes Skript via subprocess ausfuehren."""
 import logging
 import os
 import subprocess
@@ -16,12 +8,11 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 
-def run_generated(
-    script: Path,
-    source_dir: Path,
-    output_dir: Path,
-    timeout_seconds: int = 600,
-) -> Path:
+def run_generated(script, source_dir, output_dir, timeout_seconds=600):
+    script = Path(script)
+    source_dir = Path(source_dir)
+    output_dir = Path(output_dir)
+
     if not script.exists():
         raise FileNotFoundError(f"Generiertes Skript nicht gefunden: {script}")
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -42,8 +33,6 @@ def run_generated(
     if result.returncode != 0:
         logger.error("Runner: Skript-Fehler (rc=%d)\nSTDOUT:\n%s\nSTDERR:\n%s",
                      result.returncode, result.stdout, result.stderr)
-        raise RuntimeError(
-            f"Generiertes Skript gescheitert (rc={result.returncode})."
-        )
+        raise RuntimeError(f"Generiertes Skript gescheitert (rc={result.returncode}).")
     logger.info("Runner: erfolgreich, Output unter %s", output_dir)
     return output_dir

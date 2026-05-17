@@ -1,54 +1,69 @@
-from dataclasses import asdict, dataclass, field
-from typing import Any
+# Hilfsfunktionen zum Erzeugen der Mapping-Dicts.
+# Statt dataclasses werden einfache dict-Builder verwendet, damit das Mapping
+# direkt als JSON serialisiert und an das LLM uebergeben werden kann.
 
 
-@dataclass(frozen=True)
-class Field:
-    name: str
-    datatype: str
-    precision: int | None = None
-    scale: int | None = None
-    nullable: bool = True
+def make_field(name, datatype, precision=None, scale=None, nullable=True):
+    return {
+        "name": name,
+        "datatype": datatype,
+        "precision": precision,
+        "scale": scale,
+        "nullable": nullable,
+    }
 
 
-@dataclass(frozen=True)
-class Source:
-    name: str
-    db_type: str
-    fields: tuple[Field, ...]
+def make_source(name, db_type, fields):
+    return {"name": name, "db_type": db_type, "fields": list(fields)}
 
 
-@dataclass(frozen=True)
-class Target:
-    name: str
-    db_type: str
-    fields: tuple[Field, ...]
+def make_target(name, db_type, fields):
+    return {"name": name, "db_type": db_type, "fields": list(fields)}
 
 
-@dataclass(frozen=True)
-class Transformation:
-    name: str
-    type: str
-    fields: tuple[Field, ...]
-    expressions: dict[str, str] = field(default_factory=dict)
-    attributes: dict[str, str] = field(default_factory=dict)
+def make_transformation(name, type_, fields, expressions=None, attributes=None):
+    return {
+        "name": name,
+        "type": type_,
+        "fields": list(fields),
+        "expressions": dict(expressions or {}),
+        "attributes": dict(attributes or {}),
+    }
 
 
-@dataclass(frozen=True)
-class Connector:
-    from_instance: str
-    from_field: str
-    to_instance: str
-    to_field: str
+def make_instance(name, transformation_name, transformation_type, instance_type):
+    return {
+        "name": name,
+        "transformation_name": transformation_name,
+        "transformation_type": transformation_type,
+        "instance_type": instance_type,
+    }
 
 
-@dataclass(frozen=True)
-class PowerCenterMapping:
-    name: str
-    sources: tuple[Source, ...]
-    targets: tuple[Target, ...]
-    transformations: tuple[Transformation, ...]
-    connectors: tuple[Connector, ...]
+def make_connector(
+    from_instance,
+    from_field,
+    to_instance,
+    to_field,
+    from_instance_type="",
+    to_instance_type="",
+):
+    return {
+        "from_instance": from_instance,
+        "from_instance_type": from_instance_type,
+        "from_field": from_field,
+        "to_instance": to_instance,
+        "to_instance_type": to_instance_type,
+        "to_field": to_field,
+    }
 
-    def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+
+def make_mapping(name, sources, targets, transformations, instances, connectors):
+    return {
+        "name": name,
+        "sources": list(sources),
+        "targets": list(targets),
+        "transformations": list(transformations),
+        "instances": list(instances),
+        "connectors": list(connectors),
+    }
