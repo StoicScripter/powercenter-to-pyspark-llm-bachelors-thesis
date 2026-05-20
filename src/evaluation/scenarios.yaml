@@ -1,4 +1,6 @@
 # Szenario-Definitionen fuer die Migrationspipeline.
+# Die drei Szenarien entsprechen Kapitel 3.4 der Bachelorthesis und sind
+# nach aufsteigender Komplexitaet sortiert.
 #
 # Pro Szenario:
 #   xml:                Pfad zur PowerCenter-XML (Input fuer Filter 1)
@@ -8,19 +10,70 @@
 #   whitelist:          fachliche Spalten, die verglichen werden
 #                       (Surrogate-Keys, Load-Timestamps etc. ausschliessen!)
 #   numeric_precision:  Rundungs-Praezision fuer numerische Spalten (Default 6)
+#   initial_state:      optional. Pfad zu einem vorbereiteten Anfangsstand der
+#                       Zieltabelle (Delta- oder Parquet-Verzeichnis). Wird vor
+#                       dem Skript-Lauf nach output/results/<scenario>/ kopiert
+#                       und stellt damit den Lookup-Strang in SCD-Mappings
+#                       deterministisch her (vgl. Kap. 3.4.3).
 
 scenarios:
-  DimCustomer:
-    # TODO: konkrete Werte ausfuellen, sobald XML + Daten vorliegen.
-    xml: input/m_DimCustomer.xml
+
+  # Szenario 1: Schluesselgenerierung am Beispiel einer Dimensionstabelle.
+  # Linearer Datenfluss Sales.Currency -> DimCurrency mit Sequence-Generator
+  # fuer den Surrogatschluessel CurrencyKey.
+  DimCurrency:
+    xml: input/m_DimCurrency.xml
     source_tables:
-      - Customer
-      - Person
-    target_table: DimCustomer
+      - Currency
+    target_table: DimCurrency
     business_key:
-      - CustomerAlternateKey
+      - CurrencyAlternateKey
     whitelist:
-      - CustomerAlternateKey
-      - FirstName
-      - LastName
+      - CurrencyAlternateKey
+      - CurrencyName
+    numeric_precision: 6
+
+  # Szenario 2: Mittlere Komplexitaet mit Inner Join und Aggregation.
+  # Sales.SalesOrderHeader x Sales.SalesOrderDetail -> SalesOrderAggregate
+  # mit SUM/COUNT/MIN/MAX-Aggregaten pro ProductID.
+  SalesOrderAggregate:
+    xml: input/m_SalesOrderAggregate.xml
+    source_tables:
+      - SalesOrderHeader
+      - SalesOrderDetail
+    target_table: SalesOrderAggregate
+    business_key:
+      - ProductID
+    whitelist:
+      - ProductID
+      - TotalOrderQuantity
+      - OrdersCount
+      - FirstOrderDate
+      - LastOrderDate
+    numeric_precision: 6
+
+  # Szenario 3: Hohe Komplexitaet durch Slowly Changing Dimension Typ 2.
+  # Production.Product -> DimProduct mit Lookup, Router und Update-Strategy.
+  # Vergleich entlang Business-Key + StartDate, damit alle Versionen
+  # eindeutig sortiert werden.
+  # initial_state: vorbereiteter Initialstand aus dem PowerCenter-Erstlauf;
+  # wird vor jedem Pipeline-Lauf nach output/results/DimProduct/ gespiegelt,
+  # damit der Lookup auf Status='Current' deterministische Treffer liefert.
+  DimProduct:
+    xml: input/m_DimProduct.xml
+    source_tables:
+      - Product
+    target_table: DimProduct
+    initial_state: data/initial_state/DimProduct
+    business_key:
+      - ProductAlternateKey
+      - StartDate
+    whitelist:
+      - ProductAlternateKey
+      - EnglishProductName
+      - ListPrice
+      - Color
+      - StartDate
+      - EndDate
+      - Status
     numeric_precision: 6

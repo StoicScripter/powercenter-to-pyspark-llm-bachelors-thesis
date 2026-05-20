@@ -24,7 +24,7 @@ import yaml
 
 from src.codegen.extractor import extract_python, save
 from src.evaluation.comparator import compare
-from src.evaluation.runner import run_generated
+from src.evaluation.runner import run_generated, seed_output_dir
 from src.llm.client import generate, save_request_response
 from src.parser.parser import parse
 
@@ -63,6 +63,9 @@ def run(scenario_name, config_path):
 
     # Filter 1: Parser
     mapping = parse(Path(scenario_cfg["xml"]))
+    (report_dir / "mapping.json").write_text(
+        json.dumps(mapping, indent=2, default=str), encoding="utf-8"
+    )
 
     # Filter 2: LLM
     system_prompt = Path(config["paths"]["prompts"]["system"]).read_text(encoding="utf-8")
@@ -88,6 +91,8 @@ def run(scenario_name, config_path):
     # Filter 4: Evaluation
     source_dir = Path(config["paths"]["source_data"])
     output_data_dir = Path(config["paths"]["output_results"]) / scenario_name
+    if scenario_cfg.get("initial_state"):
+        seed_output_dir(Path(scenario_cfg["initial_state"]), output_data_dir)
     actual_path = run_generated(script_path, source_dir, output_data_dir)
     expected_path = Path(config["paths"]["ground_truth"]) / scenario_cfg["target_table"]
     result = compare(actual_path, expected_path, scenario_cfg)
