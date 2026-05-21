@@ -29,6 +29,7 @@ from pyspark.sql.types import (
     LongType,
     ShortType,
     StringType,
+    TimestampType,
 )
 
 logger = logging.getLogger(__name__)
@@ -69,11 +70,15 @@ def compare(actual_path, expected_path, scenario_cfg, spark=None):
 
         mismatched = []
         if not passed:
+            # TimestampType-Spalten vor collect() in Strings casten:
+            # PySpark deserialisiert Timestamps via datetime.fromtimestamp,
+            # was auf Windows fuer Jahre jenseits ~3000 (SCD-Highdate
+            # 9999-12-31) mit OSError abbricht.
             mismatched = (
                 [{"diff": "extra_in_actual", **row.asDict(recursive=True)}
-                 for row in extra_df.collect()]
+                 for row in _stringify_timestamps(extra_df).collect()]
                 + [{"diff": "missing_in_actual", **row.asDict(recursive=True)}
-                   for row in missing_df.collect()]
+                   for row in _stringify_timestamps(missing_df).collect()]
             )
 
         return {
@@ -118,6 +123,13 @@ def _read(spark, path):
         return spark.read.format("delta").load(str(p))
     logger.info("Comparator: lese Parquet aus %s", p)
     return spark.read.parquet(str(p))
+
+
+def _stringify_timestamps(df):
+    for f_ in df.schema.fields:
+        if isinstance(f_.dataType, TimestampType):
+            df = df.withColumn(f_.name, F.col(f_.name).cast(StringType()))
+    return df
 
 
 def _normalize(df, whitelist, business_key, precision):

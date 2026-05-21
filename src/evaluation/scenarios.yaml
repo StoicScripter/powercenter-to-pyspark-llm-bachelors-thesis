@@ -1,15 +1,15 @@
-# Szenario-Definitionen fuer die Migrationspipeline.
+# Szenario-Definitionen für die Migrationspipeline.
 # Die drei Szenarien entsprechen Kapitel 3.4 der Bachelorthesis und sind
-# nach aufsteigender Komplexitaet sortiert.
+# nach aufsteigender Komplexität sortiert.
 #
 # Pro Szenario:
-#   xml:                Pfad zur PowerCenter-XML (Input fuer Filter 1)
+#   xml:                Pfad zur PowerCenter-XML (Input für Filter 1)
 #   source_tables:      Quelltabellen, die als Parquet unter data/source/ liegen
 #   target_table:       Dateiname der Ground-Truth-Parquet in data/ground_truth/
-#   business_key:       Liste fachlicher Schluesselspalten (Sortierung im Vergleich)
+#   business_key:       Liste fachlicher Schlüsselspalten (Sortierung im Vergleich)
 #   whitelist:          fachliche Spalten, die verglichen werden
 #                       (Surrogate-Keys, Load-Timestamps etc. ausschliessen!)
-#   numeric_precision:  Rundungs-Praezision fuer numerische Spalten (Default 6)
+#   numeric_precision:  Rundungs-Präzision für numerische Spalten (Default 6)
 #   initial_state:      optional. Pfad zu einem vorbereiteten Anfangsstand der
 #                       Zieltabelle (Delta- oder Parquet-Verzeichnis bzw. -Datei).
 #                       Wird vor dem Skript-Lauf nach output/results/<scenario>/
@@ -18,9 +18,7 @@
 
 scenarios:
 
-  # Szenario 1: Schluesselgenerierung am Beispiel einer Dimensionstabelle.
-  # Linearer Datenfluss Sales.Currency -> DimCurrency mit Sequence-Generator
-  # fuer den Surrogatschluessel CurrencyKey (wird im Vergleich ignoriert).
+  # Szenario 1: Schlüsselgenerierung am Beispiel einer Dimensionstabelle.
   DimCurrency:
     xml: input/s1_DimCurrency.xml
     source_tables:
@@ -33,11 +31,9 @@ scenarios:
       - CurrencyName
     numeric_precision: 6
 
-  # Szenario 2: Mittlere Komplexitaet mit Inner Join und Aggregation.
+  # Szenario 2: Mittlere Komplexität mit Inner Join und Aggregation.
   # Sales.SalesOrderHeader x Sales.SalesOrderDetail -> SalesOrderAggregate
   # mit SUM/COUNT/MIN/MAX-Aggregaten pro ProductID.
-  # Numerische Spalten (TotalOrderQuantity, OrdersCount) liegen als double vor
-  # und werden im Comparator auf numeric_precision gerundet.
   SalesOrderAggregate:
     xml: input/s2_AggregateSales.xml
     source_tables:
@@ -54,13 +50,15 @@ scenarios:
       - LastOrderDate
     numeric_precision: 6
 
-  # Szenario 3: Hohe Komplexitaet durch Slowly Changing Dimension Typ 2.
+  # Szenario 3: Hohe Komplexität durch Slowly Changing Dimension Typ 2.
   # Production.Product -> DimProduct mit Lookup, Router und Update-Strategy.
   # Vergleich entlang ProductAlternateKey + StartDate, damit alle Versionen
-  # eindeutig sortiert werden (mehrere Zeilen pro Business-Key moeglich).
-  # ListPrice liegt als string vor (1:1 wie in der Quelle Production.Product),
-  # damit ist numeric_precision hier nicht wirksam und ein Rundungs-/Cast-Drift
-  # zwischen PowerCenter und Spark ausgeschlossen.
+  # eindeutig sortiert werden (mehrere Zeilen pro Business-Key möglich).
+  # ListPrice liegt als decimal(19,4) vor (entsprechend der money-Deklaration
+  # in der PowerCenter-XML); der SSMS-Export hatte die Spalte urspruenglich
+  # als Komma-String geliefert, scripts/normalize_decimals.py konvertiert
+  # source/, ground_truth/ und initial_state/ einmalig in echtes decimal.
+  # numeric_precision greift damit auf ListPrice.
   # initial_state spiegelt den PowerCenter-Erstlauf in output/results/DimProduct/,
   # damit der Lookup auf Status='Current' deterministisch arbeitet (vgl. 3.4.3).
   DimProduct:
