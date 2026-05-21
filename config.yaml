@@ -8,13 +8,10 @@ paths:
   scenarios: src/evaluation/scenarios.yaml
   prompts:
     system: src/llm/prompts/system_v1.md
-    migration: src/llm/prompts/migration_v1.md
+    migration: src/llm/prompts/migration_v2.md
 
 llm:
   model: claude-opus-4-7
-  # temperature ist fuer claude-opus-4-7 deprecated (API liefert sonst 400).
-  # Fuer aeltere Modelle kann hier z.B. 0 gesetzt werden.
-  temperature: null
   max_tokens: 16384
   max_retries: 3
   backoff_base_seconds: 1

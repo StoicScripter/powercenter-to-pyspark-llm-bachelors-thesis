@@ -71,12 +71,15 @@ def run(scenario_name, config_path):
     system_prompt = Path(config["paths"]["prompts"]["system"]).read_text(encoding="utf-8")
     migration_prompt = Path(config["paths"]["prompts"]["migration"]).read_text(encoding="utf-8")
     llm_cfg = config["llm"]
+    source_dir = Path(config["paths"]["source_data"])
+    output_data_dir = Path(config["paths"]["output_results"]) / scenario_name
     response = generate(
         mapping,
         system_prompt,
         migration_prompt,
+        source_dir=source_dir,
+        target_dir=output_data_dir,
         model=llm_cfg["model"],
-        temperature=(float(llm_cfg["temperature"]) if llm_cfg.get("temperature") is not None else None),
         max_tokens=int(llm_cfg["max_tokens"]),
         max_retries=int(llm_cfg["max_retries"]),
         backoff_base_seconds=float(llm_cfg["backoff_base_seconds"]),
@@ -89,8 +92,6 @@ def run(scenario_name, config_path):
     (report_dir / "generated_code.py").write_text(code, encoding="utf-8")
 
     # Filter 4: Evaluation
-    source_dir = Path(config["paths"]["source_data"])
-    output_data_dir = Path(config["paths"]["output_results"]) / scenario_name
     if scenario_cfg.get("initial_state"):
         seed_output_dir(Path(scenario_cfg["initial_state"]), output_data_dir)
     actual_path = run_generated(script_path, source_dir, output_data_dir)

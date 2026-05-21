@@ -29,8 +29,9 @@ def generate(
     mapping,
     system_prompt,
     migration_prompt_template,
+    source_dir,
+    target_dir,
     model="claude-opus-4-7",
-    temperature=None,
     max_tokens=16384,
     max_retries=3,
     backoff_base_seconds=1.0,
@@ -43,17 +44,19 @@ def generate(
 
     client = anthropic.Anthropic(api_key=key)
     mapping_json = json.dumps(mapping, indent=2, default=str)
-    user_prompt = migration_prompt_template.replace("{{MAPPING}}", mapping_json)
+    user_prompt = (
+        migration_prompt_template
+        .replace("{{MAPPING}}", mapping_json)
+        .replace("{{SOURCE_DIR}}", str(source_dir).replace("\\", "/"))
+        .replace("{{TARGET_DIR}}", str(target_dir).replace("\\", "/"))
+    )
     request = {
         "model": model,
         "max_tokens": max_tokens,
         "system": system_prompt,
         "messages": [{"role": "user", "content": user_prompt}],
     }
-    # Claude Opus 4.7 akzeptiert keinen temperature-Parameter mehr (deprecated).
-    # Nur fuer aeltere Modelle setzen, sofern in der Config angegeben.
-    if temperature is not None:
-        request["temperature"] = temperature
+
     response = _call_with_retry(client, request, max_retries, backoff_base_seconds)
     raw = "".join(
         block.text for block in response.content
