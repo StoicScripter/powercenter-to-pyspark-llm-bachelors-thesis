@@ -30,7 +30,7 @@ def generate(
     system_prompt,
     migration_prompt_template,
     model="claude-opus-4-7",
-    temperature=0.0,
+    temperature=None,
     max_tokens=16384,
     max_retries=3,
     backoff_base_seconds=1.0,
@@ -46,11 +46,14 @@ def generate(
     user_prompt = migration_prompt_template.replace("{{MAPPING}}", mapping_json)
     request = {
         "model": model,
-        "temperature": temperature,
         "max_tokens": max_tokens,
         "system": system_prompt,
         "messages": [{"role": "user", "content": user_prompt}],
     }
+    # Claude Opus 4.7 akzeptiert keinen temperature-Parameter mehr (deprecated).
+    # Nur fuer aeltere Modelle setzen, sofern in der Config angegeben.
+    if temperature is not None:
+        request["temperature"] = temperature
     response = _call_with_retry(client, request, max_retries, backoff_base_seconds)
     raw = "".join(
         block.text for block in response.content

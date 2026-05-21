@@ -8,6 +8,20 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
+# Hadoop 3.4 (Spark 4.x) ruft Subject.getSubject(AccessController.getContext()),
+# was ab Java 24 standardmaessig UnsupportedOperationException wirft. Das Flag
+# reaktiviert das alte Verhalten fuer den Spark-Launcher und alle gestarteten JVMs.
+_JAVA_COMPAT_OPT = "-Djava.security.manager=allow"
+
+
+def _inject_java_compat(env):
+    # Nur JAVA_TOOL_OPTIONS setzen: SPARK_SUBMIT_OPTS bricht auf Windows
+    # spark-submit2.cmd am '='-Zeichen (loest unbeabsichtigt den `at`-Befehl aus).
+    current = env.get("JAVA_TOOL_OPTIONS", "")
+    if _JAVA_COMPAT_OPT not in current:
+        env["JAVA_TOOL_OPTIONS"] = f"{current} {_JAVA_COMPAT_OPT}".strip()
+    return env
+
 
 def seed_output_dir(initial_state, output_dir):
     """Spiegelt einen vorbereiteten Anfangsstand nach output_dir.
@@ -49,6 +63,7 @@ def run_generated(script, source_dir, output_dir, timeout_seconds=600):
     env["SOURCE_DIR"] = str(source_dir.resolve())
     env["OUTPUT_DIR"] = str(output_dir.resolve())
     env["PYSPARK_PYTHON"] = sys.executable
+    _inject_java_compat(env)
 
     logger.info("Runner: starte %s (SOURCE=%s, OUTPUT=%s)", script, source_dir, output_dir)
     result = subprocess.run(
@@ -70,6 +85,7 @@ def _convert_parquet_to_delta(parquet_dir, delta_dir):
     from delta import configure_spark_with_delta_pip
     from pyspark.sql import SparkSession
 
+    _inject_java_compat(os.environ)
     builder = (
         SparkSession.builder
         .master("local[*]")

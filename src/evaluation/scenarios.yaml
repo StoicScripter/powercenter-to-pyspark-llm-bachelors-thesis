@@ -5,27 +5,27 @@
 # Pro Szenario:
 #   xml:                Pfad zur PowerCenter-XML (Input fuer Filter 1)
 #   source_tables:      Quelltabellen, die als Parquet unter data/source/ liegen
-#   target_table:       Name der Zieltabelle (entsprechend Ground-Truth-Parquet)
+#   target_table:       Dateiname der Ground-Truth-Parquet in data/ground_truth/
 #   business_key:       Liste fachlicher Schluesselspalten (Sortierung im Vergleich)
 #   whitelist:          fachliche Spalten, die verglichen werden
 #                       (Surrogate-Keys, Load-Timestamps etc. ausschliessen!)
 #   numeric_precision:  Rundungs-Praezision fuer numerische Spalten (Default 6)
 #   initial_state:      optional. Pfad zu einem vorbereiteten Anfangsstand der
-#                       Zieltabelle (Delta- oder Parquet-Verzeichnis). Wird vor
-#                       dem Skript-Lauf nach output/results/<scenario>/ kopiert
-#                       und stellt damit den Lookup-Strang in SCD-Mappings
+#                       Zieltabelle (Delta- oder Parquet-Verzeichnis bzw. -Datei).
+#                       Wird vor dem Skript-Lauf nach output/results/<scenario>/
+#                       kopiert und stellt damit den Lookup-Strang in SCD-Mappings
 #                       deterministisch her (vgl. Kap. 3.4.3).
 
 scenarios:
 
   # Szenario 1: Schluesselgenerierung am Beispiel einer Dimensionstabelle.
   # Linearer Datenfluss Sales.Currency -> DimCurrency mit Sequence-Generator
-  # fuer den Surrogatschluessel CurrencyKey.
+  # fuer den Surrogatschluessel CurrencyKey (wird im Vergleich ignoriert).
   DimCurrency:
-    xml: input/m_DimCurrency.xml
+    xml: input/s1_DimCurrency.xml
     source_tables:
       - Currency
-    target_table: DimCurrency
+    target_table: DimCurrency.parquet
     business_key:
       - CurrencyAlternateKey
     whitelist:
@@ -36,12 +36,14 @@ scenarios:
   # Szenario 2: Mittlere Komplexitaet mit Inner Join und Aggregation.
   # Sales.SalesOrderHeader x Sales.SalesOrderDetail -> SalesOrderAggregate
   # mit SUM/COUNT/MIN/MAX-Aggregaten pro ProductID.
+  # Numerische Spalten (TotalOrderQuantity, OrdersCount) liegen als double vor
+  # und werden im Comparator auf numeric_precision gerundet.
   SalesOrderAggregate:
-    xml: input/m_SalesOrderAggregate.xml
+    xml: input/s2_AggregateSales.xml
     source_tables:
       - SalesOrderHeader
       - SalesOrderDetail
-    target_table: SalesOrderAggregate
+    target_table: SalesOrderAggregate.parquet
     business_key:
       - ProductID
     whitelist:
@@ -54,17 +56,19 @@ scenarios:
 
   # Szenario 3: Hohe Komplexitaet durch Slowly Changing Dimension Typ 2.
   # Production.Product -> DimProduct mit Lookup, Router und Update-Strategy.
-  # Vergleich entlang Business-Key + StartDate, damit alle Versionen
-  # eindeutig sortiert werden.
-  # initial_state: vorbereiteter Initialstand aus dem PowerCenter-Erstlauf;
-  # wird vor jedem Pipeline-Lauf nach output/results/DimProduct/ gespiegelt,
-  # damit der Lookup auf Status='Current' deterministische Treffer liefert.
+  # Vergleich entlang ProductAlternateKey + StartDate, damit alle Versionen
+  # eindeutig sortiert werden (mehrere Zeilen pro Business-Key moeglich).
+  # ListPrice liegt als string vor (1:1 wie in der Quelle Production.Product),
+  # damit ist numeric_precision hier nicht wirksam und ein Rundungs-/Cast-Drift
+  # zwischen PowerCenter und Spark ausgeschlossen.
+  # initial_state spiegelt den PowerCenter-Erstlauf in output/results/DimProduct/,
+  # damit der Lookup auf Status='Current' deterministisch arbeitet (vgl. 3.4.3).
   DimProduct:
-    xml: input/m_DimProduct.xml
+    xml: input/s3_DimProduct.xml
     source_tables:
       - Product
-    target_table: DimProduct
-    initial_state: data/initial_state/DimProduct
+    target_table: DimProduct.parquet
+    initial_state: data/initial_state/DimProduct.parquet
     business_key:
       - ProductAlternateKey
       - StartDate

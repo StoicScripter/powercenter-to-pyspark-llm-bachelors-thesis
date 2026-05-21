@@ -14,9 +14,12 @@ Normalisierung vor dem Vergleich:
   - Strings: trim()
 """
 import logging
+import os
 from pathlib import Path
 
 from pyspark.sql import SparkSession
+
+from src.evaluation.runner import _inject_java_compat
 from pyspark.sql import functions as F
 from pyspark.sql.types import (
     DecimalType,
@@ -90,6 +93,7 @@ def compare(actual_path, expected_path, scenario_cfg, spark=None):
 def _build_spark():
     from delta import configure_spark_with_delta_pip
 
+    _inject_java_compat(os.environ)
     builder = (
         SparkSession.builder
         .master("local[*]")

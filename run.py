@@ -76,7 +76,7 @@ def run(scenario_name, config_path):
         system_prompt,
         migration_prompt,
         model=llm_cfg["model"],
-        temperature=float(llm_cfg["temperature"]),
+        temperature=(float(llm_cfg["temperature"]) if llm_cfg.get("temperature") is not None else None),
         max_tokens=int(llm_cfg["max_tokens"]),
         max_retries=int(llm_cfg["max_retries"]),
         backoff_base_seconds=float(llm_cfg["backoff_base_seconds"]),
