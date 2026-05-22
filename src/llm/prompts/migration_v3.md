@@ -101,6 +101,17 @@ Vorgaben, damit das Skript ohne manuelle Anpassung lauffähig ist:
   `F.current_timestamp()` sind ebenfalls zu vermeiden, da sie pro Task neu
   evaluiert werden und die Determinismus-Vorgabe verletzen.
 
+  Aus demselben Grund dürfen DataFrames, die ein `9999-12-31`-Highdate
+  enthalten, nicht über `df.head(...)`, `df.take(...)`, `df.first()`,
+  `df.collect()` oder irgendeinen `df.rdd.*`-Pfad (`df.rdd.isEmpty()`,
+  `df.rdd.take(...)`, `df.rdd.collect()`, …) materialisiert werden — die
+  Python-seitige Deserialisierung ruft `datetime.fromtimestamp` auf und
+  scheitert auf Windows mit `OSError: [Errno 22]` bzw. einem schweigend
+  abstürzenden Python-Worker. Für "gibt es Zeilen?"-Checks (typischerweise
+  vor einem `MERGE INTO`) verwende ausschließlich die DataFrame-Varianten
+  `df.limit(1).count() > 0` oder `df.isEmpty()` — beide bleiben Java-seitig
+  und vermeiden die Konvertierung in Python-`datetime`.
+
 # Antwortformat
 
 Antworte **ausschließlich** mit genau einem Markdown-Codeblock der Form:

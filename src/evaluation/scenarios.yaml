@@ -52,8 +52,14 @@ scenarios:
 
   # Szenario 3: Hohe Komplexität durch Slowly Changing Dimension Typ 2.
   # Production.Product -> DimProduct mit Lookup, Router und Update-Strategy.
-  # Vergleich entlang ProductAlternateKey + StartDate, damit alle Versionen
-  # eindeutig sortiert werden (mehrere Zeilen pro Business-Key möglich).
+  # Vergleich entlang (ProductAlternateKey, Status): pro Produkt existiert
+  # eine Current-Version und 0..n Expired-Versionen. StartDate/EndDate werden
+  # bewusst NICHT verglichen, weil sie Lade-Zeitstempel sind und damit zwischen
+  # PowerCenter-Erstlauf (Ground Truth) und PySpark-Re-Run zwangslaeufig
+  # divergieren — der Vergleich beschraenkt sich auf die fachlichen Attribute
+  # plus Status als Versionsdiskriminator (vgl. scenarios.yaml-Kopf: "Load-
+  # Timestamps ausschliessen"). Voraussetzung: hoechstens eine Expired-Version
+  # pro Produkt im Datenstand; sonst kollabieren mehrere Versionen im subtract.
   # ListPrice liegt als decimal(19,4) vor (entsprechend der money-Deklaration
   # in der PowerCenter-XML); der SSMS-Export hatte die Spalte urspruenglich
   # als Komma-String geliefert, scripts/normalize_decimals.py konvertiert
@@ -69,13 +75,11 @@ scenarios:
     initial_state: data/initial_state/DimProduct.parquet
     business_key:
       - ProductAlternateKey
-      - StartDate
+      - Status
     whitelist:
       - ProductAlternateKey
       - EnglishProductName
       - ListPrice
       - Color
-      - StartDate
-      - EndDate
       - Status
     numeric_precision: 6
