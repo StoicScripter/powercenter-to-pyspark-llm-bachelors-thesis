@@ -37,11 +37,13 @@ def generate(
     backoff_base_seconds=1.0,
     api_key=None,
 ):
+    # Umgebungsvariable laden (API-Key für Anthropic-Client)
     load_dotenv()
     key = api_key or os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY nicht gesetzt (siehe .env.example).")
 
+    # Prompt aus Template konstruieren
     client = anthropic.Anthropic(api_key=key)
     mapping_json = json.dumps(mapping, indent=2, default=str)
     user_prompt = (

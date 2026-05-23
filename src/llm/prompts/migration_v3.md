@@ -114,14 +114,14 @@ Vorgaben, damit das Skript ohne manuelle Anpassung lauffähig ist:
 
 # Antwortformat
 
-Antworte **ausschließlich** mit genau einem Markdown-Codeblock der Form:
+Antworte ausschließlich mit genau einem Markdown-Codeblock der Form:
 
 ```python
 # vollständiger, lauffähiger PySpark-Quellcode
 ```
 
 Es ist kein Fließtext, keine Erklärung, keine Aufzählung und kein zweiter
-Codeblock erlaubt — weder vor noch nach dem Codeblock. Der Codeblock muss
+Codeblock erlaubt. Der Codeblock muss
 für sich allein ausführbar sowie semantisch und syntaktisch korrekt konstruiert
 sein (`python <skript>.py`).
 </anweisungen>

@@ -1,16 +1,16 @@
 # Szenario-Definitionen für die Migrationspipeline.
-# Die drei Szenarien entsprechen Kapitel 3.4 der Bachelorthesis und sind
+# Die drei Szenarien entsprechen Kapitel 3.4 der Arbeit und sind
 # nach aufsteigender Komplexität sortiert.
 #
 # Pro Szenario:
-#   xml:                Pfad zur PowerCenter-XML (Input für Filter 1)
-#   source_tables:      Quelltabellen, die als Parquet unter data/source/ liegen
-#   target_table:       Dateiname der Ground-Truth-Parquet in data/ground_truth/
-#   business_key:       Liste fachlicher Schlüsselspalten (Sortierung im Vergleich)
-#   whitelist:          fachliche Spalten, die verglichen werden
-#                       (Surrogate-Keys, Load-Timestamps etc. ausschliessen!)
-#   numeric_precision:  Rundungs-Präzision für numerische Spalten (Default 6)
-#   initial_state:      optional. Pfad zu einem vorbereiteten Anfangsstand der
+#     xml:                Pfad zur PowerCenter-XML (Input für Filter 1)
+#     source_tables:      Quelltabellen, die als Parquet unter data/source/ liegen
+#     target_table:       Dateiname der Ground-Truth-Parquet in data/ground_truth/
+#     business_key:       Liste fachlicher Schlüsselspalten (Sortierung im Vergleich)
+#     whitelist:          fachliche Spalten, die verglichen werden
+#                         (Surrogate-Keys, Load-Timestamps etc. ausschliessen!)
+#     numeric_precision:  Rundungs-Präzision für numerische Spalten (Default 6)
+#     initial_state:      optional. Pfad zu einem vorbereiteten Anfangsstand der
 #                       Zieltabelle (Delta- oder Parquet-Verzeichnis bzw. -Datei).
 #                       Wird vor dem Skript-Lauf nach output/results/<scenario>/
 #                       kopiert und stellt damit den Lookup-Strang in SCD-Mappings
@@ -18,7 +18,7 @@
 
 scenarios:
 
-  # Szenario 1: Schlüsselgenerierung am Beispiel einer Dimensionstabelle.
+  # Szenario 1: Schlüsselgenerierung am Beispiel einer Dimensionstabelle (DimCurrency als Zielbild).
   DimCurrency:
     xml: input/s1_DimCurrency.xml
     source_tables:
@@ -54,12 +54,8 @@ scenarios:
   # Production.Product -> DimProduct mit Lookup, Router und Update-Strategy.
   # Vergleich entlang (ProductAlternateKey, Status): pro Produkt existiert
   # eine Current-Version und 0..n Expired-Versionen. StartDate/EndDate werden
-  # bewusst NICHT verglichen, weil sie Lade-Zeitstempel sind und damit zwischen
-  # PowerCenter-Erstlauf (Ground Truth) und PySpark-Re-Run zwangslaeufig
-  # divergieren — der Vergleich beschraenkt sich auf die fachlichen Attribute
-  # plus Status als Versionsdiskriminator (vgl. scenarios.yaml-Kopf: "Load-
-  # Timestamps ausschliessen"). Voraussetzung: hoechstens eine Expired-Version
-  # pro Produkt im Datenstand; sonst kollabieren mehrere Versionen im subtract.
+  # bewusst NICHT verglichen, weil sie Lade-Zeitstempel sind und sich zwischen
+  # PowerCenter-Erstlauf (Ground Truth) und PySpark-Re-Run unterscheiden
   # ListPrice liegt als decimal(19,4) vor (entsprechend der money-Deklaration
   # in der PowerCenter-XML); der SSMS-Export hatte die Spalte urspruenglich
   # als Komma-String geliefert, scripts/normalize_decimals.py konvertiert
