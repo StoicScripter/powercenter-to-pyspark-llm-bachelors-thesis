@@ -1,0 +1,30 @@
+{
+  "id": "msg_0187U4JKJxaZH7T8bPDC3Vd8",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "```python\nimport os\nfrom pyspark.sql import SparkSession\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.types import (\n    StructType, StructField, IntegerType, ShortType, TimestampType\n)\nfrom delta import configure_spark_with_delta_pip\n\n\nSOURCE_DIR = \"data/source\"\nTARGET_PATH = \"output/results/SalesOrderAggregate\"\n\n\ndef build_spark():\n    builder = (\n        SparkSession.builder\n        .master(\"local[*]\")\n        .appName(\"Szenario2\")\n        .config(\"spark.sql.extensions\", \"io.delta.sql.DeltaSparkSessionExtension\")\n        .config(\"spark.sql.catalog.spark_catalog\",\n                \"org.apache.spark.sql.delta.catalog.DeltaCatalog\")\n    )\n    return configure_spark_with_delta_pip(builder).getOrCreate()\n\n\ndef run(spark):\n    header_path = os.path.join(SOURCE_DIR, \"SalesOrderHeader.parquet\")\n    detail_path = os.path.join(SOURCE_DIR, \"SalesOrderDetail.parquet\")\n\n    header_df = spark.read.parquet(header_path).select(\n        F.col(\"SalesOrderID\").cast(IntegerType()).alias(\"SalesOrderID\"),\n        F.col(\"OrderDate\").cast(TimestampType()).alias(\"OrderDate\"),\n    )\n\n    detail_df = spark.read.parquet(detail_path).select(\n        F.col(\"SalesOrderID\").cast(IntegerType()).alias(\"SalesOrderID\"),\n        F.col(\"OrderQty\").cast(ShortType()).alias(\"OrderQty\"),\n        F.col(\"ProductID\").cast(IntegerType()).alias(\"ProductID\"),\n    )\n\n    # Joiner JNRTRANS: SalesOrderID = SalesOrderID1 (Normal Join)\n    detail_renamed = detail_df.withColumnRenamed(\"SalesOrderID\", \"SalesOrderID1\")\n    joined = detail_renamed.join(\n        header_df,\n        detail_renamed[\"SalesOrderID1\"] == header_df[\"SalesOrderID\"],\n        \"inner\",\n    ).select(\n        detail_renamed[\"SalesOrderID1\"],\n        detail_renamed[\"OrderQty\"],\n        detail_renamed[\"ProductID\"],\n        header_df[\"SalesOrderID\"],\n        header_df[\"OrderDate\"],\n    )\n\n    # Aggregator AGGTRANS group by ProductID\n    aggregated = joined.groupBy(\"ProductID\").agg(\n        F.sum(\"OrderQty\").cast(IntegerType()).alias(\"TotalOrderQuantity\"),\n        F.count(\"SalesOrderID\").cast(IntegerType()).alias(\"OrdersCount\"),\n        F.min(\"OrderDate\").alias(\"FirstOrderDate\"),\n        F.max(\"OrderDate\").alias(\"LastOrderDate\"),\n    ).select(\n        \"ProductID\",\n        \"TotalOrderQuantity\",\n        \"OrdersCount\",\n        \"FirstOrderDate\",\n        \"LastOrderDate\",\n    ).orderBy(\"ProductID\")\n\n    (aggregated\n        .write\n        .format(\"delta\")\n        .mode(\"overwrite\")\n        .save(TARGET_PATH))\n\n\nif __name__ == \"__main__\":\n    spark = build_spark()\n    try:\n        run(spark)\n    finally:\n        spark.stop()\n```",
+      "type": "text"
+    }
+  ],
+  "model": "claude-opus-4-7",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 11006,
+    "output_tokens": 1161,
+    "server_tool_use": null,
+    "service_tier": "standard"
+  }
+}

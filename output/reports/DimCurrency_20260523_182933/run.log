@@ -1,0 +1,10 @@
+2026-05-23 18:29:33,954 INFO pipeline: Pipeline-Lauf: scenario=DimCurrency timestamp=20260523_182933
+2026-05-23 18:29:33,955 INFO src.parser.parser: Parser: mapping=Szenario1 sources=1 targets=1 transformations=3 instances=5 connectors=8
+2026-05-23 18:29:43,486 INFO httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-05-23 18:29:43,521 INFO src.codegen.extractor: Codegen: geschrieben nach output\code\DimCurrency.py (52 Zeilen)
+2026-05-23 18:29:43,526 INFO src.evaluation.runner: Runner: starte output\code\DimCurrency.py (SOURCE=data\source, OUTPUT=output\results\DimCurrency)
+2026-05-23 18:30:17,902 INFO src.evaluation.runner: Runner: erfolgreich, Output unter output\results\DimCurrency
+2026-05-23 18:30:33,093 INFO src.evaluation.comparator: Comparator: lese Delta-Tabelle aus output\results\DimCurrency
+2026-05-23 18:30:36,831 INFO src.evaluation.comparator: Comparator: lese Parquet aus data\ground_truth\DimCurrency.parquet
+2026-05-23 18:30:48,337 INFO pipeline: Evaluation: passed=True actual=105 expected=105
+2026-05-23 18:30:48,352 INFO py4j.clientserver: Closing down clientserver connection

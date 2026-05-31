@@ -1,0 +1,11 @@
+2026-05-23 22:11:40,383 INFO pipeline: Pipeline-Lauf: scenario=DimProduct timestamp=20260523_221140
+2026-05-23 22:11:40,387 INFO src.parser.parser: Parser: mapping=Szenario3 sources=1 targets=1 transformations=7 instances=10 connectors=49
+2026-05-23 22:12:10,847 INFO httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-05-23 22:12:10,869 INFO src.codegen.extractor: Codegen: geschrieben nach output\code\DimProduct.py (183 Zeilen)
+2026-05-23 22:12:10,877 INFO src.evaluation.runner: Runner: konvertiere Parquet-Initialstand data\initial_state\DimProduct.parquet -> Delta output\results\DimProduct
+2026-05-23 22:12:40,530 INFO src.evaluation.runner: Runner: starte output\code\DimProduct.py (SOURCE=data\source, OUTPUT=output\results\DimProduct)
+2026-05-23 22:13:23,111 INFO src.evaluation.runner: Runner: erfolgreich, Output unter output\results\DimProduct
+2026-05-23 22:13:33,159 INFO src.evaluation.comparator: Comparator: lese Delta-Tabelle aus output\results\DimProduct
+2026-05-23 22:13:35,462 INFO src.evaluation.comparator: Comparator: lese Parquet aus data\ground_truth\DimProduct.parquet
+2026-05-23 22:13:40,685 INFO pipeline: Evaluation: passed=True actual=757 expected=757
+2026-05-23 22:13:40,701 INFO py4j.clientserver: Closing down clientserver connection

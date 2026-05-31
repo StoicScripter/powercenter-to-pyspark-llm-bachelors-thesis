@@ -1,0 +1,10 @@
+2026-05-23 20:53:22,710 INFO pipeline: Pipeline-Lauf: scenario=SalesOrderAggregate timestamp=20260523_205322
+2026-05-23 20:53:22,714 INFO src.parser.parser: Parser: mapping=Szenario2 sources=2 targets=1 transformations=4 instances=7 connectors=19
+2026-05-23 20:53:34,687 INFO httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-05-23 20:53:34,730 INFO src.codegen.extractor: Codegen: geschrieben nach output\code\SalesOrderAggregate.py (71 Zeilen)
+2026-05-23 20:53:34,733 INFO src.evaluation.runner: Runner: starte output\code\SalesOrderAggregate.py (SOURCE=data\source, OUTPUT=output\results\SalesOrderAggregate)
+2026-05-23 20:54:20,541 INFO src.evaluation.runner: Runner: erfolgreich, Output unter output\results\SalesOrderAggregate
+2026-05-23 20:54:39,111 INFO src.evaluation.comparator: Comparator: lese Delta-Tabelle aus output\results\SalesOrderAggregate
+2026-05-23 20:54:44,349 INFO src.evaluation.comparator: Comparator: lese Parquet aus data\ground_truth\SalesOrderAggregate.parquet
+2026-05-23 20:55:05,019 INFO pipeline: Evaluation: passed=True actual=266 expected=266
+2026-05-23 20:55:05,035 INFO py4j.clientserver: Closing down clientserver connection

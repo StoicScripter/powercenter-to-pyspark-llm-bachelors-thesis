@@ -1,0 +1,261 @@
+{
+  "name": "Szenario1",
+  "sources": [
+    {
+      "name": "Currency",
+      "db_type": "Microsoft SQL Server",
+      "fields": [
+        {
+          "name": "CurrencyAlternateKey",
+          "datatype": "nchar",
+          "precision": 3,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "CurrencyName",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ModifiedDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "name": "DimCurrency",
+      "db_type": "Microsoft SQL Server",
+      "fields": [
+        {
+          "name": "CurrencyKey",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "CurrencyAlternateKey",
+          "datatype": "nchar",
+          "precision": 3,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "CurrencyName",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "transformations": [
+    {
+      "name": "SQ_Currency",
+      "type": "Source Qualifier",
+      "fields": [
+        {
+          "name": "CurrencyAlternateKey",
+          "datatype": "nstring",
+          "precision": 3,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "CurrencyName",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ModifiedDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Sql Query": "SELECT Currency.CurrencyAlternateKey, Currency.CurrencyName \r\nFROM\r\n dbo.Currency",
+        "User Defined Join": "",
+        "Source Filter": "",
+        "Number Of Sorted Ports": "0",
+        "Tracing Level": "Normal",
+        "Select Distinct": "NO",
+        "Is Partitionable": "NO",
+        "Pre SQL": "",
+        "Post SQL": "",
+        "Output is deterministic": "NO",
+        "Output is repeatable": "Never"
+      }
+    },
+    {
+      "name": "SEQTRANS",
+      "type": "Sequence",
+      "fields": [
+        {
+          "name": "NEXTVAL",
+          "datatype": "bigint",
+          "precision": 19,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "CURRVAL",
+          "datatype": "bigint",
+          "precision": 19,
+          "scale": 0,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Start Value": "0",
+        "Increment By": "1",
+        "End Value": "9223372036854775807",
+        "Current Value": "211",
+        "Cycle": "NO",
+        "Number of Cached Values": "0",
+        "Reset": "NO",
+        "Is Current Value Shared": "NO",
+        "Tracing Level": "Normal"
+      }
+    },
+    {
+      "name": "EXPTRANS",
+      "type": "Expression",
+      "fields": [
+        {
+          "name": "CurrencyAlternateKey",
+          "datatype": "nstring",
+          "precision": 3,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "CurrencyName",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        }
+      ],
+      "expressions": {
+        "CurrencyAlternateKey": "CurrencyAlternateKey",
+        "CurrencyName": "CurrencyName"
+      },
+      "attributes": {
+        "Tracing Level": "Normal"
+      }
+    }
+  ],
+  "instances": [
+    {
+      "name": "DimCurrency",
+      "transformation_name": "DimCurrency",
+      "transformation_type": "Target Definition",
+      "instance_type": "TARGET"
+    },
+    {
+      "name": "Currency",
+      "transformation_name": "Currency",
+      "transformation_type": "Source Definition",
+      "instance_type": "SOURCE"
+    },
+    {
+      "name": "SQ_Currency",
+      "transformation_name": "SQ_Currency",
+      "transformation_type": "Source Qualifier",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "SEQTRANS",
+      "transformation_name": "SEQTRANS",
+      "transformation_type": "Sequence",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "EXPTRANS",
+      "transformation_name": "EXPTRANS",
+      "transformation_type": "Expression",
+      "instance_type": "TRANSFORMATION"
+    }
+  ],
+  "connectors": [
+    {
+      "from_instance": "SEQTRANS",
+      "from_instance_type": "Sequence",
+      "from_field": "NEXTVAL",
+      "to_instance": "DimCurrency",
+      "to_instance_type": "Target Definition",
+      "to_field": "CurrencyKey"
+    },
+    {
+      "from_instance": "EXPTRANS",
+      "from_instance_type": "Expression",
+      "from_field": "CurrencyAlternateKey",
+      "to_instance": "DimCurrency",
+      "to_instance_type": "Target Definition",
+      "to_field": "CurrencyAlternateKey"
+    },
+    {
+      "from_instance": "EXPTRANS",
+      "from_instance_type": "Expression",
+      "from_field": "CurrencyName",
+      "to_instance": "DimCurrency",
+      "to_instance_type": "Target Definition",
+      "to_field": "CurrencyName"
+    },
+    {
+      "from_instance": "Currency",
+      "from_instance_type": "Source Definition",
+      "from_field": "CurrencyAlternateKey",
+      "to_instance": "SQ_Currency",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "CurrencyAlternateKey"
+    },
+    {
+      "from_instance": "Currency",
+      "from_instance_type": "Source Definition",
+      "from_field": "CurrencyName",
+      "to_instance": "SQ_Currency",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "CurrencyName"
+    },
+    {
+      "from_instance": "Currency",
+      "from_instance_type": "Source Definition",
+      "from_field": "ModifiedDate",
+      "to_instance": "SQ_Currency",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "ModifiedDate"
+    },
+    {
+      "from_instance": "SQ_Currency",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "CurrencyAlternateKey",
+      "to_instance": "EXPTRANS",
+      "to_instance_type": "Expression",
+      "to_field": "CurrencyAlternateKey"
+    },
+    {
+      "from_instance": "SQ_Currency",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "CurrencyName",
+      "to_instance": "EXPTRANS",
+      "to_instance_type": "Expression",
+      "to_field": "CurrencyName"
+    }
+  ]
+}

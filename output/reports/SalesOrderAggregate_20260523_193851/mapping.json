@@ -1,0 +1,706 @@
+{
+  "name": "Szenario2",
+  "sources": [
+    {
+      "name": "SalesOrderHeader",
+      "db_type": "Microsoft SQL Server",
+      "fields": [
+        {
+          "name": "SalesOrderID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "RevisionNumber",
+          "datatype": "tinyint",
+          "precision": 3,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "OrderDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": false
+        },
+        {
+          "name": "DueDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": false
+        },
+        {
+          "name": "ShipDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": true
+        },
+        {
+          "name": "Status",
+          "datatype": "tinyint",
+          "precision": 3,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "SalesOrderNumber",
+          "datatype": "nvarchar",
+          "precision": 25,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "CustomerID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "SalesPersonID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "TerritoryID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "BillToAddressID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ShipToAddressID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ShipMethodID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "CreditCardID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "CreditCardApprovalCode",
+          "datatype": "varchar",
+          "precision": 15,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "CurrencyRateID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "SubTotal",
+          "datatype": "money",
+          "precision": 19,
+          "scale": 4,
+          "nullable": false
+        },
+        {
+          "name": "TaxAmt",
+          "datatype": "money",
+          "precision": 19,
+          "scale": 4,
+          "nullable": false
+        },
+        {
+          "name": "Freight",
+          "datatype": "money",
+          "precision": 19,
+          "scale": 4,
+          "nullable": false
+        },
+        {
+          "name": "TotalDue",
+          "datatype": "money",
+          "precision": 19,
+          "scale": 4,
+          "nullable": false
+        },
+        {
+          "name": "Comment",
+          "datatype": "nvarchar",
+          "precision": 128,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "rowguid",
+          "datatype": "varchar",
+          "precision": 38,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ModifiedDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "SalesOrderDetail",
+      "db_type": "Microsoft SQL Server",
+      "fields": [
+        {
+          "name": "SalesOrderID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "SalesOrderDetailID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "CarrierTrackingNumber",
+          "datatype": "nvarchar",
+          "precision": 25,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "OrderQty",
+          "datatype": "smallint",
+          "precision": 5,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ProductID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "SpecialOfferID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "UnitPrice",
+          "datatype": "money",
+          "precision": 19,
+          "scale": 4,
+          "nullable": false
+        },
+        {
+          "name": "UnitPriceDiscount",
+          "datatype": "money",
+          "precision": 19,
+          "scale": 4,
+          "nullable": false
+        },
+        {
+          "name": "LineTotal",
+          "datatype": "numeric",
+          "precision": 38,
+          "scale": 6,
+          "nullable": false
+        },
+        {
+          "name": "rowguid",
+          "datatype": "varchar",
+          "precision": 38,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ModifiedDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "name": "SalesOrderAggregate",
+      "db_type": "Microsoft SQL Server",
+      "fields": [
+        {
+          "name": "ProductID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "TotalOrderQuantity",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "OrdersCount",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "FirstOrderDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": false
+        },
+        {
+          "name": "LastOrderDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "transformations": [
+    {
+      "name": "SQ_SalesOrderDetail",
+      "type": "Source Qualifier",
+      "fields": [
+        {
+          "name": "SalesOrderID",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "OrderQty",
+          "datatype": "small integer",
+          "precision": 5,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductID",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Sql Query": "SELECT SalesOrderDetail.SalesOrderID, SalesOrderDetail.OrderQty, SalesOrderDetail.ProductID \r\nFROM\r\n dbo.SalesOrderDetail",
+        "User Defined Join": "",
+        "Source Filter": "",
+        "Number Of Sorted Ports": "0",
+        "Tracing Level": "Normal",
+        "Select Distinct": "NO",
+        "Is Partitionable": "NO",
+        "Pre SQL": "",
+        "Post SQL": "",
+        "Output is deterministic": "NO",
+        "Output is repeatable": "Never"
+      }
+    },
+    {
+      "name": "SQ_SalesOrderHeader",
+      "type": "Source Qualifier",
+      "fields": [
+        {
+          "name": "SalesOrderID",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "OrderDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Sql Query": "SELECT SalesOrderHeader.SalesOrderID, SalesOrderHeader.OrderDate \r\nFROM\r\n dbo.SalesOrderHeader",
+        "User Defined Join": "",
+        "Source Filter": "",
+        "Number Of Sorted Ports": "0",
+        "Tracing Level": "Normal",
+        "Select Distinct": "NO",
+        "Is Partitionable": "NO",
+        "Pre SQL": "",
+        "Post SQL": "",
+        "Output is deterministic": "NO",
+        "Output is repeatable": "Never"
+      }
+    },
+    {
+      "name": "JNRTRANS",
+      "type": "Joiner",
+      "fields": [
+        {
+          "name": "SalesOrderID1",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "OrderQty",
+          "datatype": "small integer",
+          "precision": 5,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductID",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "SalesOrderID",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "OrderDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Case Sensitive String Comparison": "YES",
+        "Cache Directory": "$PMCacheDir",
+        "Join Condition": "SalesOrderID = SalesOrderID1",
+        "Join Type": "Normal Join",
+        "Null ordering in master": "Null Is Highest Value",
+        "Null ordering in detail": "Null Is Highest Value",
+        "Tracing Level": "Normal",
+        "Joiner Data Cache Size": "Auto",
+        "Joiner Index Cache Size": "Auto",
+        "Sorted Input": "NO",
+        "Master Sort Order": "Auto",
+        "Transformation Scope": "All Input"
+      }
+    },
+    {
+      "name": "AGGTRANS",
+      "type": "Aggregator",
+      "fields": [
+        {
+          "name": "OrderQty",
+          "datatype": "small integer",
+          "precision": 5,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductID",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "SalesOrderID",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "OrderDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "TotalOrderQuantity",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "OrdersCount",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "FirstOrderDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "LastOrderDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        }
+      ],
+      "expressions": {
+        "ProductID": "ProductID",
+        "TotalOrderQuantity": "SUM(OrderQty)",
+        "OrdersCount": "COUNT(SalesOrderID)",
+        "FirstOrderDate": "MIN(OrderDate)",
+        "LastOrderDate": "MAX(OrderDate)"
+      },
+      "attributes": {
+        "Cache Directory": "$PMCacheDir",
+        "Tracing Level": "Normal",
+        "Sorted Input": "NO",
+        "Aggregator Data Cache Size": "Auto",
+        "Aggregator Index Cache Size": "Auto",
+        "Transformation Scope": "All Input"
+      }
+    }
+  ],
+  "instances": [
+    {
+      "name": "SalesOrderAggregate",
+      "transformation_name": "SalesOrderAggregate",
+      "transformation_type": "Target Definition",
+      "instance_type": "TARGET"
+    },
+    {
+      "name": "SalesOrderDetail",
+      "transformation_name": "SalesOrderDetail",
+      "transformation_type": "Source Definition",
+      "instance_type": "SOURCE"
+    },
+    {
+      "name": "SQ_SalesOrderDetail",
+      "transformation_name": "SQ_SalesOrderDetail",
+      "transformation_type": "Source Qualifier",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "SalesOrderHeader",
+      "transformation_name": "SalesOrderHeader",
+      "transformation_type": "Source Definition",
+      "instance_type": "SOURCE"
+    },
+    {
+      "name": "SQ_SalesOrderHeader",
+      "transformation_name": "SQ_SalesOrderHeader",
+      "transformation_type": "Source Qualifier",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "JNRTRANS",
+      "transformation_name": "JNRTRANS",
+      "transformation_type": "Joiner",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "AGGTRANS",
+      "transformation_name": "AGGTRANS",
+      "transformation_type": "Aggregator",
+      "instance_type": "TRANSFORMATION"
+    }
+  ],
+  "connectors": [
+    {
+      "from_instance": "AGGTRANS",
+      "from_instance_type": "Aggregator",
+      "from_field": "ProductID",
+      "to_instance": "SalesOrderAggregate",
+      "to_instance_type": "Target Definition",
+      "to_field": "ProductID"
+    },
+    {
+      "from_instance": "AGGTRANS",
+      "from_instance_type": "Aggregator",
+      "from_field": "TotalOrderQuantity",
+      "to_instance": "SalesOrderAggregate",
+      "to_instance_type": "Target Definition",
+      "to_field": "TotalOrderQuantity"
+    },
+    {
+      "from_instance": "AGGTRANS",
+      "from_instance_type": "Aggregator",
+      "from_field": "OrdersCount",
+      "to_instance": "SalesOrderAggregate",
+      "to_instance_type": "Target Definition",
+      "to_field": "OrdersCount"
+    },
+    {
+      "from_instance": "AGGTRANS",
+      "from_instance_type": "Aggregator",
+      "from_field": "FirstOrderDate",
+      "to_instance": "SalesOrderAggregate",
+      "to_instance_type": "Target Definition",
+      "to_field": "FirstOrderDate"
+    },
+    {
+      "from_instance": "AGGTRANS",
+      "from_instance_type": "Aggregator",
+      "from_field": "LastOrderDate",
+      "to_instance": "SalesOrderAggregate",
+      "to_instance_type": "Target Definition",
+      "to_field": "LastOrderDate"
+    },
+    {
+      "from_instance": "SalesOrderDetail",
+      "from_instance_type": "Source Definition",
+      "from_field": "SalesOrderID",
+      "to_instance": "SQ_SalesOrderDetail",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "SalesOrderID"
+    },
+    {
+      "from_instance": "SalesOrderDetail",
+      "from_instance_type": "Source Definition",
+      "from_field": "OrderQty",
+      "to_instance": "SQ_SalesOrderDetail",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "OrderQty"
+    },
+    {
+      "from_instance": "SalesOrderDetail",
+      "from_instance_type": "Source Definition",
+      "from_field": "ProductID",
+      "to_instance": "SQ_SalesOrderDetail",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "ProductID"
+    },
+    {
+      "from_instance": "SQ_SalesOrderDetail",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "ProductID",
+      "to_instance": "JNRTRANS",
+      "to_instance_type": "Joiner",
+      "to_field": "ProductID"
+    },
+    {
+      "from_instance": "SQ_SalesOrderDetail",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "OrderQty",
+      "to_instance": "JNRTRANS",
+      "to_instance_type": "Joiner",
+      "to_field": "OrderQty"
+    },
+    {
+      "from_instance": "SQ_SalesOrderDetail",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "SalesOrderID",
+      "to_instance": "JNRTRANS",
+      "to_instance_type": "Joiner",
+      "to_field": "SalesOrderID1"
+    },
+    {
+      "from_instance": "SalesOrderHeader",
+      "from_instance_type": "Source Definition",
+      "from_field": "SalesOrderID",
+      "to_instance": "SQ_SalesOrderHeader",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "SalesOrderID"
+    },
+    {
+      "from_instance": "SalesOrderHeader",
+      "from_instance_type": "Source Definition",
+      "from_field": "OrderDate",
+      "to_instance": "SQ_SalesOrderHeader",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "OrderDate"
+    },
+    {
+      "from_instance": "SQ_SalesOrderHeader",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "SalesOrderID",
+      "to_instance": "JNRTRANS",
+      "to_instance_type": "Joiner",
+      "to_field": "SalesOrderID"
+    },
+    {
+      "from_instance": "SQ_SalesOrderHeader",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "OrderDate",
+      "to_instance": "JNRTRANS",
+      "to_instance_type": "Joiner",
+      "to_field": "OrderDate"
+    },
+    {
+      "from_instance": "JNRTRANS",
+      "from_instance_type": "Joiner",
+      "from_field": "ProductID",
+      "to_instance": "AGGTRANS",
+      "to_instance_type": "Aggregator",
+      "to_field": "ProductID"
+    },
+    {
+      "from_instance": "JNRTRANS",
+      "from_instance_type": "Joiner",
+      "from_field": "OrderQty",
+      "to_instance": "AGGTRANS",
+      "to_instance_type": "Aggregator",
+      "to_field": "OrderQty"
+    },
+    {
+      "from_instance": "JNRTRANS",
+      "from_instance_type": "Joiner",
+      "from_field": "SalesOrderID",
+      "to_instance": "AGGTRANS",
+      "to_instance_type": "Aggregator",
+      "to_field": "SalesOrderID"
+    },
+    {
+      "from_instance": "JNRTRANS",
+      "from_instance_type": "Joiner",
+      "from_field": "OrderDate",
+      "to_instance": "AGGTRANS",
+      "to_instance_type": "Aggregator",
+      "to_field": "OrderDate"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "row_count_actual": 266,
+  "row_count_expected": 266,
+  "aggregates": {
+    "ProductID": {
+      "sum": {
+        "actual": 228132,
+        "expected": 228132.0,
+        "matches": true
+      },
+      "min": {
+        "actual": 707,
+        "expected": 707.0,
+        "matches": true
+      },
+      "max": {
+        "actual": 999,
+        "expected": 999.0,
+        "matches": true
+      },
+      "matches": true
+    },
+    "TotalOrderQuantity": {
+      "sum": {
+        "actual": 274914,
+        "expected": 274914.0,
+        "matches": true
+      },
+      "min": {
+        "actual": 4,
+        "expected": 4.0,
+        "matches": true
+      },
+      "max": {
+        "actual": 8311,
+        "expected": 8311.0,
+        "matches": true
+      },
+      "matches": true
+    },
+    "OrdersCount": {
+      "sum": {
+        "actual": 121317,
+        "expected": 121317.0,
+        "matches": true
+      },
+      "min": {
+        "actual": 2,
+        "expected": 2.0,
+        "matches": true
+      },
+      "max": {
+        "actual": 4688,
+        "expected": 4688.0,
+        "matches": true
+      },
+      "matches": true
+    }
+  },
+  "extra_in_actual": 0,
+  "missing_in_actual": 0,
+  "mismatched_rows": []
+}

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "row_count_actual": 757,
+  "row_count_expected": 757,
+  "aggregates": {
+    "ListPrice": {
+      "sum": {
+        "actual": "225057.6600",
+        "expected": "225057.6600",
+        "matches": true
+      },
+      "min": {
+        "actual": "0.0000",
+        "expected": "0.0000",
+        "matches": true
+      },
+      "max": {
+        "actual": "3578.2700",
+        "expected": "3578.2700",
+        "matches": true
+      },
+      "matches": true
+    }
+  },
+  "extra_in_actual": 0,
+  "missing_in_actual": 0,
+  "mismatched_rows": []
+}

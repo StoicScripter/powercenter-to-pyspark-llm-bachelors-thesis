@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "row_count_actual": 105,
+  "row_count_expected": 105,
+  "aggregates": {},
+  "extra_in_actual": 0,
+  "missing_in_actual": 0,
+  "mismatched_rows": []
+}

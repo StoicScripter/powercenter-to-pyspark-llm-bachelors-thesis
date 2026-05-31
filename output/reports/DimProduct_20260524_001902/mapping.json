@@ -1,0 +1,1534 @@
+{
+  "name": "Szenario3",
+  "sources": [
+    {
+      "name": "Product",
+      "db_type": "Microsoft SQL Server",
+      "fields": [
+        {
+          "name": "ProductID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductNumber",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "MakeFlag",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "FinishedGoodsFlag",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "Color",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "SafetyStockLevel",
+          "datatype": "smallint",
+          "precision": 5,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ReorderPoint",
+          "datatype": "smallint",
+          "precision": 5,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "StandardCost",
+          "datatype": "money",
+          "precision": 19,
+          "scale": 4,
+          "nullable": false
+        },
+        {
+          "name": "ListPrice",
+          "datatype": "money",
+          "precision": 19,
+          "scale": 4,
+          "nullable": false
+        },
+        {
+          "name": "Size",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "SizeUnitMeasureCode",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "WeightUnitMeasureCode",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Weight",
+          "datatype": "decimal",
+          "precision": 18,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "DaysToManufacture",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ProductLine",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Class",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Style",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductSubcategoryID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductModelID",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "SellStartDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": false
+        },
+        {
+          "name": "SellEndDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": true
+        },
+        {
+          "name": "DiscontinuedDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": true
+        },
+        {
+          "name": "rowguid",
+          "datatype": "varchar",
+          "precision": 38,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ModifiedDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "name": "DimProduct",
+      "db_type": "Microsoft SQL Server",
+      "fields": [
+        {
+          "name": "ProductKey",
+          "datatype": "int",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "ProductAlternateKey",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "EnglishProductName",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": false
+        },
+        {
+          "name": "Color",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ListPrice",
+          "datatype": "money",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "StartDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": true
+        },
+        {
+          "name": "EndDate",
+          "datatype": "datetime",
+          "precision": 23,
+          "scale": 3,
+          "nullable": true
+        },
+        {
+          "name": "Status",
+          "datatype": "nvarchar",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "transformations": [
+    {
+      "name": "UPD_INSERT",
+      "type": "Update Strategy",
+      "fields": [
+        {
+          "name": "NEXTVAL",
+          "datatype": "bigint",
+          "precision": 19,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductNumber1",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Name1",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Color1",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ListPrice1",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "O_CurrentDate1",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_HighDate1",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Current1",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Update Strategy Expression": "DD_INSERT",
+        "Forward Rejected Rows": "YES",
+        "Tracing Level": "Normal"
+      }
+    },
+    {
+      "name": "SQ_Product",
+      "type": "Source Qualifier",
+      "fields": [
+        {
+          "name": "Name",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductNumber",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Color",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ListPrice",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Sql Query": "SELECT Product.Name, Product.ProductNumber, Product.Color, Product.ListPrice \r\nFROM\r\n dbo.Product",
+        "User Defined Join": "",
+        "Source Filter": "",
+        "Number Of Sorted Ports": "0",
+        "Tracing Level": "Normal",
+        "Select Distinct": "NO",
+        "Is Partitionable": "NO",
+        "Pre SQL": "",
+        "Post SQL": "",
+        "Output is deterministic": "NO",
+        "Output is repeatable": "Never"
+      }
+    },
+    {
+      "name": "RTRTRANS",
+      "type": "Router",
+      "fields": [
+        {
+          "name": "LKP_ProductKey",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_EnglishProductName",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_Color",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_ListPrice",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowNew",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowChanged",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_CurrentDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_HighDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Current",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Expired",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Name",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductNumber",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Color",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ListPrice",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "LKP_ProductKey1",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_EnglishProductName1",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_Color1",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_ListPrice1",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowNew1",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowChanged1",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_CurrentDate1",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_HighDate1",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Current1",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Expired1",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Name1",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductNumber1",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Color1",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ListPrice1",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "LKP_ProductKey3",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_EnglishProductName3",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_Color3",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_ListPrice3",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowNew3",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowChanged3",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_CurrentDate3",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_HighDate3",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Current3",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Expired3",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Name3",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductNumber3",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Color3",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ListPrice3",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "LKP_ProductKey2",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_EnglishProductName2",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_Color2",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_ListPrice2",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowNew2",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowChanged2",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_CurrentDate2",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_HighDate2",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Current2",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Expired2",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Name2",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductNumber2",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Color2",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ListPrice2",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Tracing Level": "Normal"
+      }
+    },
+    {
+      "name": "UPDTRANS_UPDATE_OLD",
+      "type": "Update Strategy",
+      "fields": [
+        {
+          "name": "LKP_ProductKey2",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_CurrentDate2",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Expired3",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Update Strategy Expression": "DD_UPDATE",
+        "Forward Rejected Rows": "YES",
+        "Tracing Level": "Normal"
+      }
+    },
+    {
+      "name": "LOOKUP_DimProduct",
+      "type": "Lookup Procedure",
+      "fields": [
+        {
+          "name": "ProductNumber",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductKey",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductAlternateKey",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "EnglishProductName",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Color",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ListPrice",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "StartDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "EndDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "Status",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Lookup Sql Override": "SELECT DimProduct.ProductKey as ProductKey, DimProduct.EnglishProductName as EnglishProductName, DimProduct.Color as Color, DimProduct.ListPrice as ListPrice, DimProduct.ProductAlternateKey as ProductAlternateKey FROM dbo.DimProduct",
+        "Lookup table name": "DimProduct",
+        "Lookup Source Filter": "Status = 'Current'",
+        "Lookup caching enabled": "YES",
+        "Lookup policy on multiple match": "Report Error",
+        "Lookup condition": "ProductAlternateKey = ProductNumber",
+        "Connection Information": "PCCR_TEST_DWGO",
+        "Source Type": "Database",
+        "Recache if Stale": "NO",
+        "Tracing Level": "Normal",
+        "Lookup cache directory name": "$PMCacheDir",
+        "Lookup cache initialize": "NO",
+        "Lookup cache persistent": "NO",
+        "Lookup Data Cache Size": "Auto",
+        "Lookup Index Cache Size": "Auto",
+        "Dynamic Lookup Cache": "NO",
+        "Synchronize Dynamic Cache": "NO",
+        "Output Old Value On Update": "NO",
+        "Update Dynamic Cache Condition": "TRUE",
+        "Cache File Name Prefix": "",
+        "Re-cache from lookup source": "NO",
+        "Insert Else Update": "NO",
+        "Update Else Insert": "NO",
+        "Datetime Format": "",
+        "Thousand Separator": "None",
+        "Decimal Separator": ".",
+        "Case Sensitive String Comparison": "NO",
+        "Null ordering": "Null Is Highest Value",
+        "Sorted Input": "NO",
+        "Lookup source is static": "NO",
+        "Pre-build lookup cache": "Auto",
+        "Subsecond Precision": "6"
+      }
+    },
+    {
+      "name": "EXP_DETECT_CHANGES",
+      "type": "Expression",
+      "fields": [
+        {
+          "name": "LKP_ProductKey",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_EnglishProductName",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_Color",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "LKP_ListPrice",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        },
+        {
+          "name": "V_IsRowNew",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "V_IsRowChanged",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowNew",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_IsRowChanged",
+          "datatype": "integer",
+          "precision": 10,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_CurrentDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_HighDate",
+          "datatype": "date/time",
+          "precision": 29,
+          "scale": 9,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Current",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "O_Status_Expired",
+          "datatype": "string",
+          "precision": 29,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Name",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ProductNumber",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "Color",
+          "datatype": "nstring",
+          "precision": 50,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "ListPrice",
+          "datatype": "decimal",
+          "precision": 19,
+          "scale": 4,
+          "nullable": true
+        }
+      ],
+      "expressions": {
+        "LKP_ProductKey": "LKP_ProductKey",
+        "LKP_EnglishProductName": "LKP_EnglishProductName",
+        "LKP_Color": "LKP_Color",
+        "LKP_ListPrice": "LKP_ListPrice",
+        "V_IsRowNew": "IIF(ISNULL(LKP_ProductKey), 1, 0)",
+        "V_IsRowChanged": "IIF(\r\n\tNOT ISNULL(LKP_ProductKey) AND\r\n\t(\r\n\t\tDECODE(LTRIM(RTRIM(Name)), LTRIM(RTRIM(LKP_EnglishProductName)), 1, 0) = 0 OR\r\n\t\tDECODE(LTRIM(RTRIM(Color)), LKP_Color, 1, 0) = 0 OR\r\n\t\tDECODE(ROUND(ListPrice, 2), ROUND(LKP_ListPrice, 2), 1, 0) = 0\r\n\t),\r\n\t1,0\r\n)",
+        "O_IsRowNew": "V_IsRowNew",
+        "O_IsRowChanged": "V_IsRowChanged",
+        "O_CurrentDate": "SYSDATE",
+        "O_HighDate": "TO_DATE('9999-12-31', 'YYYY-MM-DD')",
+        "O_Status_Current": "'Current'",
+        "O_Status_Expired": "'Expired'",
+        "Name": "Name",
+        "ProductNumber": "ProductNumber",
+        "Color": "Color",
+        "ListPrice": "ListPrice"
+      },
+      "attributes": {
+        "Tracing Level": "Normal"
+      }
+    },
+    {
+      "name": "SEQTRANS",
+      "type": "Sequence",
+      "fields": [
+        {
+          "name": "NEXTVAL",
+          "datatype": "bigint",
+          "precision": 19,
+          "scale": 0,
+          "nullable": true
+        },
+        {
+          "name": "CURRVAL",
+          "datatype": "bigint",
+          "precision": 19,
+          "scale": 0,
+          "nullable": true
+        }
+      ],
+      "expressions": {},
+      "attributes": {
+        "Start Value": "0",
+        "Increment By": "1",
+        "End Value": "9223372036854775807",
+        "Current Value": "4945",
+        "Cycle": "NO",
+        "Number of Cached Values": "0",
+        "Reset": "NO",
+        "Is Current Value Shared": "NO",
+        "Tracing Level": "Normal"
+      }
+    }
+  ],
+  "instances": [
+    {
+      "name": "DimProduct_UPDATE",
+      "transformation_name": "DimProduct",
+      "transformation_type": "Target Definition",
+      "instance_type": "TARGET"
+    },
+    {
+      "name": "DimProduct_INSERT",
+      "transformation_name": "DimProduct",
+      "transformation_type": "Target Definition",
+      "instance_type": "TARGET"
+    },
+    {
+      "name": "UPD_INSERT",
+      "transformation_name": "UPD_INSERT",
+      "transformation_type": "Update Strategy",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "Product",
+      "transformation_name": "Product",
+      "transformation_type": "Source Definition",
+      "instance_type": "SOURCE"
+    },
+    {
+      "name": "SQ_Product",
+      "transformation_name": "SQ_Product",
+      "transformation_type": "Source Qualifier",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "RTRTRANS",
+      "transformation_name": "RTRTRANS",
+      "transformation_type": "Router",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "UPDTRANS_UPDATE_OLD",
+      "transformation_name": "UPDTRANS_UPDATE_OLD",
+      "transformation_type": "Update Strategy",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "LOOKUP_DimProduct",
+      "transformation_name": "LOOKUP_DimProduct",
+      "transformation_type": "Lookup Procedure",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "EXP_DETECT_CHANGES",
+      "transformation_name": "EXP_DETECT_CHANGES",
+      "transformation_type": "Expression",
+      "instance_type": "TRANSFORMATION"
+    },
+    {
+      "name": "SEQTRANS",
+      "transformation_name": "SEQTRANS",
+      "transformation_type": "Sequence",
+      "instance_type": "TRANSFORMATION"
+    }
+  ],
+  "connectors": [
+    {
+      "from_instance": "UPDTRANS_UPDATE_OLD",
+      "from_instance_type": "Update Strategy",
+      "from_field": "LKP_ProductKey2",
+      "to_instance": "DimProduct_UPDATE",
+      "to_instance_type": "Target Definition",
+      "to_field": "ProductKey"
+    },
+    {
+      "from_instance": "UPDTRANS_UPDATE_OLD",
+      "from_instance_type": "Update Strategy",
+      "from_field": "O_CurrentDate2",
+      "to_instance": "DimProduct_UPDATE",
+      "to_instance_type": "Target Definition",
+      "to_field": "EndDate"
+    },
+    {
+      "from_instance": "UPDTRANS_UPDATE_OLD",
+      "from_instance_type": "Update Strategy",
+      "from_field": "O_Status_Expired3",
+      "to_instance": "DimProduct_UPDATE",
+      "to_instance_type": "Target Definition",
+      "to_field": "Status"
+    },
+    {
+      "from_instance": "UPD_INSERT",
+      "from_instance_type": "Update Strategy",
+      "from_field": "NEXTVAL",
+      "to_instance": "DimProduct_INSERT",
+      "to_instance_type": "Target Definition",
+      "to_field": "ProductKey"
+    },
+    {
+      "from_instance": "UPD_INSERT",
+      "from_instance_type": "Update Strategy",
+      "from_field": "O_CurrentDate1",
+      "to_instance": "DimProduct_INSERT",
+      "to_instance_type": "Target Definition",
+      "to_field": "StartDate"
+    },
+    {
+      "from_instance": "UPD_INSERT",
+      "from_instance_type": "Update Strategy",
+      "from_field": "O_HighDate1",
+      "to_instance": "DimProduct_INSERT",
+      "to_instance_type": "Target Definition",
+      "to_field": "EndDate"
+    },
+    {
+      "from_instance": "UPD_INSERT",
+      "from_instance_type": "Update Strategy",
+      "from_field": "Name1",
+      "to_instance": "DimProduct_INSERT",
+      "to_instance_type": "Target Definition",
+      "to_field": "EnglishProductName"
+    },
+    {
+      "from_instance": "UPD_INSERT",
+      "from_instance_type": "Update Strategy",
+      "from_field": "Color1",
+      "to_instance": "DimProduct_INSERT",
+      "to_instance_type": "Target Definition",
+      "to_field": "Color"
+    },
+    {
+      "from_instance": "UPD_INSERT",
+      "from_instance_type": "Update Strategy",
+      "from_field": "ListPrice1",
+      "to_instance": "DimProduct_INSERT",
+      "to_instance_type": "Target Definition",
+      "to_field": "ListPrice"
+    },
+    {
+      "from_instance": "UPD_INSERT",
+      "from_instance_type": "Update Strategy",
+      "from_field": "ProductNumber1",
+      "to_instance": "DimProduct_INSERT",
+      "to_instance_type": "Target Definition",
+      "to_field": "ProductAlternateKey"
+    },
+    {
+      "from_instance": "UPD_INSERT",
+      "from_instance_type": "Update Strategy",
+      "from_field": "O_Status_Current1",
+      "to_instance": "DimProduct_INSERT",
+      "to_instance_type": "Target Definition",
+      "to_field": "Status"
+    },
+    {
+      "from_instance": "SEQTRANS",
+      "from_instance_type": "Sequence",
+      "from_field": "NEXTVAL",
+      "to_instance": "UPD_INSERT",
+      "to_instance_type": "Update Strategy",
+      "to_field": "NEXTVAL"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "O_CurrentDate1",
+      "to_instance": "UPD_INSERT",
+      "to_instance_type": "Update Strategy",
+      "to_field": "O_CurrentDate1"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "O_HighDate1",
+      "to_instance": "UPD_INSERT",
+      "to_instance_type": "Update Strategy",
+      "to_field": "O_HighDate1"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "Name1",
+      "to_instance": "UPD_INSERT",
+      "to_instance_type": "Update Strategy",
+      "to_field": "Name1"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "ProductNumber1",
+      "to_instance": "UPD_INSERT",
+      "to_instance_type": "Update Strategy",
+      "to_field": "ProductNumber1"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "Color1",
+      "to_instance": "UPD_INSERT",
+      "to_instance_type": "Update Strategy",
+      "to_field": "Color1"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "ListPrice1",
+      "to_instance": "UPD_INSERT",
+      "to_instance_type": "Update Strategy",
+      "to_field": "ListPrice1"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "O_Status_Current1",
+      "to_instance": "UPD_INSERT",
+      "to_instance_type": "Update Strategy",
+      "to_field": "O_Status_Current1"
+    },
+    {
+      "from_instance": "Product",
+      "from_instance_type": "Source Definition",
+      "from_field": "Name",
+      "to_instance": "SQ_Product",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "Name"
+    },
+    {
+      "from_instance": "Product",
+      "from_instance_type": "Source Definition",
+      "from_field": "ProductNumber",
+      "to_instance": "SQ_Product",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "ProductNumber"
+    },
+    {
+      "from_instance": "Product",
+      "from_instance_type": "Source Definition",
+      "from_field": "Color",
+      "to_instance": "SQ_Product",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "Color"
+    },
+    {
+      "from_instance": "Product",
+      "from_instance_type": "Source Definition",
+      "from_field": "ListPrice",
+      "to_instance": "SQ_Product",
+      "to_instance_type": "Source Qualifier",
+      "to_field": "ListPrice"
+    },
+    {
+      "from_instance": "SQ_Product",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "ProductNumber",
+      "to_instance": "LOOKUP_DimProduct",
+      "to_instance_type": "Lookup Procedure",
+      "to_field": "ProductNumber"
+    },
+    {
+      "from_instance": "SQ_Product",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "ProductNumber",
+      "to_instance": "EXP_DETECT_CHANGES",
+      "to_instance_type": "Expression",
+      "to_field": "ProductNumber"
+    },
+    {
+      "from_instance": "SQ_Product",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "Color",
+      "to_instance": "EXP_DETECT_CHANGES",
+      "to_instance_type": "Expression",
+      "to_field": "Color"
+    },
+    {
+      "from_instance": "SQ_Product",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "ListPrice",
+      "to_instance": "EXP_DETECT_CHANGES",
+      "to_instance_type": "Expression",
+      "to_field": "ListPrice"
+    },
+    {
+      "from_instance": "SQ_Product",
+      "from_instance_type": "Source Qualifier",
+      "from_field": "Name",
+      "to_instance": "EXP_DETECT_CHANGES",
+      "to_instance_type": "Expression",
+      "to_field": "Name"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "LKP_ProductKey",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "LKP_ProductKey"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "LKP_EnglishProductName",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "LKP_EnglishProductName"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "LKP_Color",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "LKP_Color"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "LKP_ListPrice",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "LKP_ListPrice"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "O_IsRowNew",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "O_IsRowNew"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "O_IsRowChanged",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "O_IsRowChanged"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "O_CurrentDate",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "O_CurrentDate"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "O_HighDate",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "O_HighDate"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "Name",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "Name"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "ProductNumber",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "ProductNumber"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "Color",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "Color"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "ListPrice",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "ListPrice"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "O_Status_Current",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "O_Status_Current"
+    },
+    {
+      "from_instance": "EXP_DETECT_CHANGES",
+      "from_instance_type": "Expression",
+      "from_field": "O_Status_Expired",
+      "to_instance": "RTRTRANS",
+      "to_instance_type": "Router",
+      "to_field": "O_Status_Expired"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "LKP_ProductKey3",
+      "to_instance": "UPDTRANS_UPDATE_OLD",
+      "to_instance_type": "Update Strategy",
+      "to_field": "LKP_ProductKey2"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "O_CurrentDate3",
+      "to_instance": "UPDTRANS_UPDATE_OLD",
+      "to_instance_type": "Update Strategy",
+      "to_field": "O_CurrentDate2"
+    },
+    {
+      "from_instance": "RTRTRANS",
+      "from_instance_type": "Router",
+      "from_field": "O_Status_Expired3",
+      "to_instance": "UPDTRANS_UPDATE_OLD",
+      "to_instance_type": "Update Strategy",
+      "to_field": "O_Status_Expired3"
+    },
+    {
+      "from_instance": "LOOKUP_DimProduct",
+      "from_instance_type": "Lookup Procedure",
+      "from_field": "ProductKey",
+      "to_instance": "EXP_DETECT_CHANGES",
+      "to_instance_type": "Expression",
+      "to_field": "LKP_ProductKey"
+    },
+    {
+      "from_instance": "LOOKUP_DimProduct",
+      "from_instance_type": "Lookup Procedure",
+      "from_field": "EnglishProductName",
+      "to_instance": "EXP_DETECT_CHANGES",
+      "to_instance_type": "Expression",
+      "to_field": "LKP_EnglishProductName"
+    },
+    {
+      "from_instance": "LOOKUP_DimProduct",
+      "from_instance_type": "Lookup Procedure",
+      "from_field": "Color",
+      "to_instance": "EXP_DETECT_CHANGES",
+      "to_instance_type": "Expression",
+      "to_field": "LKP_Color"
+    },
+    {
+      "from_instance": "LOOKUP_DimProduct",
+      "from_instance_type": "Lookup Procedure",
+      "from_field": "ListPrice",
+      "to_instance": "EXP_DETECT_CHANGES",
+      "to_instance_type": "Expression",
+      "to_field": "LKP_ListPrice"
+    }
+  ]
+}

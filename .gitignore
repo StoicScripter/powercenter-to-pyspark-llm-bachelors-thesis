@@ -11,13 +11,6 @@ htmlcov/
 build/
 dist/
 
-output/code/*
-output/results/*
-output/reports/*
-!output/code/.gitkeep
-!output/results/.gitkeep
-!output/reports/.gitkeep
-
 data/source/*
 data/ground_truth/*
 !data/source/.gitkeep

@@ -1,0 +1,30 @@
+{
+  "id": "msg_01RxKUaWJqHhGJcf11fW89qN",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "```python\nfrom pyspark.sql import SparkSession, Window\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.types import StructType, StructField, StringType, IntegerType\nfrom delta import configure_spark_with_delta_pip, DeltaTable\n\nSOURCE_DIR = \"data/source\"\nTARGET_PATH = \"output/results/DimCurrency\"\nSEQ_START = 211\n\n\ndef build_spark():\n    builder = (\n        SparkSession.builder\n        .master(\"local[*]\")\n        .appName(\"Szenario1\")\n        .config(\"spark.sql.extensions\", \"io.delta.sql.DeltaSparkSessionExtension\")\n        .config(\"spark.sql.catalog.spark_catalog\",\n                \"org.apache.spark.sql.delta.catalog.DeltaCatalog\")\n    )\n    return configure_spark_with_delta_pip(builder).getOrCreate()\n\n\ndef main():\n    spark = build_spark()\n    spark.sparkContext.setLogLevel(\"ERROR\")\n\n    source_schema = StructType([\n        StructField(\"CurrencyAlternateKey\", StringType(), True),\n        StructField(\"CurrencyName\", StringType(), True),\n        StructField(\"ModifiedDate\", StringType(), True),\n    ])\n\n    src_df = spark.read.parquet(f\"{SOURCE_DIR}/Currency.parquet\")\n\n    # SQ_Currency + EXPTRANS: select CurrencyAlternateKey, CurrencyName\n    exp_df = src_df.select(\"CurrencyAlternateKey\", \"CurrencyName\")\n\n    # SEQTRANS: surrogate key starting at SEQ_START, incrementing by 1\n    w = Window.orderBy(\"CurrencyAlternateKey\")\n    result_df = (\n        exp_df\n        .withColumn(\"rn\", F.row_number().over(w))\n        .withColumn(\"CurrencyKey\", (F.col(\"rn\") + F.lit(SEQ_START - 1)).cast(IntegerType()))\n        .select(\"CurrencyKey\", \"CurrencyAlternateKey\", \"CurrencyName\")\n        .orderBy(\"CurrencyKey\")\n    )\n\n    (result_df.write\n        .format(\"delta\")\n        .mode(\"overwrite\")\n        .option(\"overwriteSchema\", \"true\")\n        .save(TARGET_PATH))\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+      "type": "text"
+    }
+  ],
+  "model": "claude-opus-4-7",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 6485,
+    "output_tokens": 802,
+    "server_tool_use": null,
+    "service_tier": "standard"
+  }
+}
