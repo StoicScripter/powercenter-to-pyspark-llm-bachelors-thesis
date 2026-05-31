@@ -19,7 +19,4 @@ output/reports/*
 data/source/*
 data/ground_truth/*
 !data/source/.gitkeep
-!data/ground_truth/.gitkeep
-
-**/STRUKTUR.md
-**/CLAUDE.md
+!data/ground_truth/.gitkeeptemp/

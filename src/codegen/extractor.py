@@ -1,4 +1,6 @@
-"""Filter 3: LLM-Antwort -> gespeichertes .py-Skript."""
+"""
+Filter 3: LLM-Antwort -> gespeichertes .py-Skript.
+"""
 import logging
 import re
 from pathlib import Path

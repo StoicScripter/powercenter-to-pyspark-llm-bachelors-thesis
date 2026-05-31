@@ -1,4 +1,8 @@
-"""Filter 4a: Generiertes Skript via subprocess ausfuehren."""
+"""
+Filter 4: Generiertes Skript via subprocess ausführen.
+Überprüfung auf Laufzeitfehler und Timeouts.
+Bereitstellung von SOURCE_DIR und OUTPUT_DIR als Umgebungsvariablen für das Skript.
+"""
 import logging
 import os
 import shutil
@@ -8,9 +12,10 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-# Hadoop 3.4 (Spark 4.x) ruft Subject.getSubject(AccessController.getContext()),
-# was ab Java 24 standardmaessig UnsupportedOperationException wirft. Das Flag
-# reaktiviert das alte Verhalten fuer den Spark-Launcher und alle gestarteten JVMs.
+"""
+Hadoop 3.4 (Spark 4.x) ruft Subject.getSubject(AccessController.getContext()), was ab Java 24 standardmässig UnsupportedOperationException wirft. 
+reaktiviert das alte Verhalten für Spark-Launcher und gestartete JVMs.
+"""
 _JAVA_COMPAT_OPT = "-Djava.security.manager=allow"
 
 
@@ -24,7 +29,8 @@ def _inject_java_compat(env):
 
 
 def seed_output_dir(initial_state, output_dir):
-    """Spiegelt einen vorbereiteten Anfangsstand nach output_dir.
+    """
+    Kopiert einen vorbereiteten Anfangsstand nach output_dir.
 
     Wird vor dem Skript-Lauf aufgerufen, um den Lookup-Strang in SCD-Mappings
     (Szenario 3) deterministisch herzustellen. Akzeptiert sowohl ein Delta-

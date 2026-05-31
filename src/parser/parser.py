@@ -1,4 +1,8 @@
-"""Filter 1: PowerCenter-XML -> Mapping-Dict.
+"""
+Filter 1: PowerCenter-XML -> Mapping-Dict.
+Umwandlung in Python-Dict, welches in JSON serialisiert wird.
+Transformationslogik: Extraktion von Quellen, Zielen, Transformationen, Instanzen und Verbindern
+aus der XML-Struktur über Hilfsfunktionen aus src.parser.models.py.
 
 Standalone aufrufbar:  python -m src.parser.parser input/m_DimCustomer.xml
 """

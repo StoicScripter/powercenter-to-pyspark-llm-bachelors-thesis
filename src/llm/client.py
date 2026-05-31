@@ -32,7 +32,7 @@ def generate(
     source_dir,
     target_dir,
     model="claude-opus-4-7",
-    max_tokens=16384,
+    max_tokens=32768,
     max_retries=3,
     backoff_base_seconds=1.0,
     api_key=None,

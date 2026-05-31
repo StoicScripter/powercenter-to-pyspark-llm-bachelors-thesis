@@ -1,6 +1,6 @@
 # Hilfsfunktionen zum Erzeugen der Mapping-Dicts.
 # Statt dataclasses werden einfache dict-Builder verwendet, damit das Mapping
-# direkt als JSON serialisiert und an das LLM uebergeben werden kann.
+# direkt als JSON serialisiert und an das LLM übergeben werden kann.
 
 
 def make_field(name, datatype, precision=None, scale=None, nullable=True):

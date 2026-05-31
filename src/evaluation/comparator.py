@@ -1,16 +1,13 @@
-"""Filter 4b: Vergleich Actual (PySpark-Output) gegen Ground Truth.
+"""
+Filter 4: Vergleich zwischen Ist-Daten (PySpark-Output) und Ground Truth / Soll-Daten.
 
 Implementiert die Stufen 2 und 3 des dreistufigen Evaluationsmodells aus
-Kapitel 3.3 der Bachelorthesis:
-
-  Stufe 1 (Laufzeit):       runner.py (subprocess-Exit-Code != 0 -> Abbruch)
-  Stufe 2 (Quantitativ):    Zeilenanzahl + SUM/MIN/MAX auf numerische Spalten
-  Stufe 3 (Feldweise):      symmetrische Differenz via DataFrame.subtract()
+Kapitel 3.3 der Bachelorthesis: (Abgleich auf Zeilenanzahl + Aggregaten) + (Feldweiser Abgleich via Df.subtract).
 
 Normalisierung vor dem Vergleich:
   - Whitelist-Spalten aus scenarios.yaml
-  - Sortierung nach business_key (fachlicher Schluessel, nicht Surrogat)
-  - Numerische Spalten auf gemeinsame Praezision gerundet (Default 6)
+  - Sortierung nach business_key (fachlicher Schlüssel, nicht Surrogat)
+  - Numerische Spalten auf gemeinsame Präzision gerundet (6 Nachkommastellen)
   - Strings: trim()
 """
 import logging
@@ -72,8 +69,7 @@ def compare(actual_path, expected_path, scenario_cfg, spark=None):
         if not passed:
             # TimestampType-Spalten vor collect() in Strings casten:
             # PySpark deserialisiert Timestamps via datetime.fromtimestamp,
-            # was auf Windows fuer Jahre jenseits ~3000 (SCD-Highdate
-            # 9999-12-31) mit OSError abbricht.
+            # was auf Windows für Jahre jenseits ~3000 mit OSError abbricht.
             mismatched = (
                 [{"diff": "extra_in_actual", **row.asDict(recursive=True)}
                  for row in _stringify_timestamps(extra_df).collect()]
@@ -111,7 +107,8 @@ def _build_spark():
 
 
 def _read(spark, path):
-    """Liest Delta-Tabelle, wenn `_delta_log/` vorhanden ist, sonst Parquet.
+    """
+    Liest Delta-Tabelle, wenn `_delta_log/` vorhanden ist, sonst Parquet.
 
     Damit funktioniert der Vergleich sowohl gegen den vom LLM erzeugten
     Delta-Output (`output/results/<scenario>/`) als auch gegen Parquet-Ground-

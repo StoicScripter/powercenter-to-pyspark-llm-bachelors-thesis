@@ -1,15 +1,12 @@
 """
 SSMS-Export-Typabweichungen zu XML-deklarierten Typen normalisieren.
 
-Der SSMS "Save Results As"-Export hat zwei systematische Typabweichungen
-ggü. den DATATYPE-Deklarationen in den PowerCenter-XMLs verursacht:
-
 1. money/decimal-Spalten als Komma-formatierte Strings ("10,00"). 
    Der generierte PySpark-Code castet zu DECIMAL(19,4) und scheitert im ANSI-Modus an "10,00".
 2. Integer-Surrogatschluessel (z.B. ProductKey) als double (float64),
    
 Dieses Skript konvertiert die betroffenen Spalten einmalig und
-ueberschreibt die Parquet-Dateien.
+überschreibt die Parquet-Dateien.
 """
 
 from __future__ import annotations
